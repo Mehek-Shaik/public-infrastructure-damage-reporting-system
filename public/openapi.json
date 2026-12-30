@@ -1,0 +1,138 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Public Infrastructure Damage Reporting System API",
+    "version": "1.0.0",
+    "description": "HTTP server contract and Firebase service reference for the Public Infrastructure Damage Reporting System. The Express server serves the compiled React SPA, sets security headers, and exposes /api/health. Authentication, database CRUD, real-time notifications, and image uploads run directly against Firebase Authentication, Cloud Firestore, and Firebase Storage under deployed security rules."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Current origin (local port 3000 in development, Cloud Run PORT=8080 in production)"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Server health check",
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "Express server is healthy and serving requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["success", "data"],
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "data": {
+                      "type": "object",
+                      "required": ["status", "service", "backend", "services", "timestamp"],
+                      "properties": {
+                        "status": { "type": "string", "example": "ok" },
+                        "service": {
+                          "type": "string",
+                          "example": "Public Infrastructure Damage Reporting System"
+                        },
+                        "backend": { "type": "string", "example": "firebase" },
+                        "services": {
+                          "type": "array",
+                          "items": { "type": "string" },
+                          "example": ["firebase-auth", "cloud-firestore", "firebase-storage"]
+                        },
+                        "timestamp": { "type": "string", "format": "date-time" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/{wildcard}": {
+      "get": {
+        "summary": "Unmatched API route response",
+        "description": "Returns a structured 404 JSON response noting that data operations execute via Firebase Authentication and Cloud Firestore.",
+        "parameters": [
+          {
+            "name": "wildcard",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Endpoint not handled by the Express proxy server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": false },
+                    "message": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-firebase-services": {
+    "authentication": {
+      "provider": "Firebase Authentication",
+      "methods": ["Email/Password", "Google OAuth Popup"],
+      "roles": ["CITIZEN", "AUTHORITY", "ADMIN"],
+      "emailVerificationRequiredForWrites": true
+    },
+    "collections": {
+      "users": {
+        "access": "Owner get/update (name, phone); Admin full list/role/status management",
+        "fields": ["id", "name", "email", "phone", "department", "role", "isActive", "createdAt", "updatedAt"]
+      },
+      "admins": {
+        "access": "Trusted role marker collection; owner/admin get, admin write only"
+      },
+      "authorities": {
+        "access": "Trusted role marker collection; signed-in get, verified list, admin write only"
+      },
+      "categories": {
+        "access": "Signed-in read; Admin write only (soft deactivate preserves historical reports)"
+      },
+      "reports": {
+        "access": "Owner or Authority/Admin read; verified Citizen create (SUBMITTED); strict workflow transitions enforced for Authority; Admin override",
+        "subcollections": ["statusHistory (append-only)", "comments (append-only; admin delete)"]
+      },
+      "feedback": {
+        "access": "Deterministic ID {reportId}_{uid}; Citizen create only on own RESOLVED report; immutable"
+      },
+      "notifications": {
+        "access": "User-scoped read/mark-read/delete; Authority/Admin/self create"
+      },
+      "auditLogs": {
+        "access": "Authority/Admin create; Admin read only; immutable"
+      }
+    },
+    "storage": {
+      "paths": {
+        "/reports/{userId}/{filename}": "Owner upload (email_verified), max 5 MB, JPEG/PNG/WEBP",
+        "/resolutions/{reportId}/{filename}": "Verified upload, max 5 MB, JPEG/PNG/WEBP (recommended: add role check via custom claims or cross-service rules)"
+      }
+    },
+    "workflow": {
+      "allowedTransitions": {
+        "SUBMITTED": ["UNDER_REVIEW", "ASSIGNED"],
+        "UNDER_REVIEW": ["ASSIGNED", "REJECTED"],
+        "ASSIGNED": ["IN_PROGRESS", "REJECTED"],
+        "IN_PROGRESS": ["RESOLVED"],
+        "RESOLVED": [],
+        "REJECTED": []
+      }
+    }
+  }
+}

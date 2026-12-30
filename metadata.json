@@ -1,0 +1,10 @@
+{
+  "name": "Public Infrastructure Damage Reporting System",
+  "description": "Citizen-to-authority civic infrastructure damage reporting and resolution platform with map geocoding, role-based workflows, and full lifecycle tracking.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

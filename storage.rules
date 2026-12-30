@@ -1,0 +1,152 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ------------------------------------------------------------------
+    // IMPORTANT — Named Firestore Database Limitation:
+    // This project's primary Firestore database is named
+    // `ai-studio-publicinfrastruc-0ba18c30-fc4e-42a2-b782-d82f85c37c36`.
+    // Firebase Storage Security Rules (`firestore.get` / `firestore.exists`)
+    // can ONLY query the `(default)` Firestore database.
+    //
+    // To keep authorization strictly fail-closed:
+    // 1. Report owners and the verified bootstrapped admin succeed directly.
+    // 2. Server-minted Firebase Auth custom claims (`role`: 'ADMIN'/'AUTHORITY',
+    //    `admin`: true, `authority`: true) are supported with zero DB reads.
+    // 3. Cross-service lookups target `/databases/(default)/documents/...` and
+    //    will only grant access if the `(default)` database exists and holds
+    //    synced `admins`, `authorities`, and `reports` documents.
+    // ------------------------------------------------------------------
+
+    // Global default-deny safety net
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function isValidFileName(fileName) {
+      return fileName is string
+        && fileName.size() >= 1
+        && fileName.size() <= 128
+        && fileName.matches('^[a-zA-Z0-9._-]+$');
+    }
+
+    function isValidImageUpload() {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType is string
+        && request.resource.contentType.matches('^image/(jpeg|jpg|png|webp)$');
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified()
+        && ('email' in request.auth.token)
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'mehekshaik416@gmail.com';
+    }
+
+    function hasAdminClaim() {
+      return isVerified() && (
+        (('role' in request.auth.token) && request.auth.token.role == 'ADMIN')
+        || (('admin' in request.auth.token) && request.auth.token.admin == true)
+      );
+    }
+
+    function hasAuthorityClaim() {
+      return isVerified() && (
+        (('role' in request.auth.token) && request.auth.token.role == 'AUTHORITY')
+        || (('authority' in request.auth.token) && request.auth.token.authority == true)
+      );
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        isBootstrappedAdmin()
+        || hasAdminClaim()
+        || (
+          firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid))
+          && firestore.get(/databases/(default)/documents/admins/$(request.auth.uid)).data.active == true
+        )
+      );
+    }
+
+    function isAuthority() {
+      return isVerified() && (
+        isAdmin()
+        || hasAuthorityClaim()
+        || (
+          firestore.exists(/databases/(default)/documents/authorities/$(request.auth.uid))
+          && firestore.get(/databases/(default)/documents/authorities/$(request.auth.uid)).data.active == true
+        )
+      );
+    }
+
+    function isReportOwner(reportId) {
+      return isSignedIn()
+        && isValidId(reportId)
+        && firestore.exists(/databases/(default)/documents/reports/$(reportId))
+        && firestore.get(/databases/(default)/documents/reports/$(reportId)).data.citizenId == request.auth.uid;
+    }
+
+    // Citizen report evidence: /reports/{userId}/{timestamp_safeName}
+    // Reads restricted to the owner and authorized Authority/Admin users.
+    // Uploads restricted to the verified owner with 5 MB & image MIME limits.
+    match /reports/{userId}/{fileName} {
+      allow read: if isSignedIn()
+        && isValidId(userId)
+        && isValidFileName(fileName)
+        && (isOwner(userId) || isAuthority());
+
+      allow create, update: if isVerified()
+        && isValidId(userId)
+        && isValidFileName(fileName)
+        && isOwner(userId)
+        && isValidImageUpload();
+
+      allow delete: if isVerified()
+        && isValidId(userId)
+        && isValidFileName(fileName)
+        && (isOwner(userId) || isAdmin());
+    }
+
+    // Resolution proof images: /resolutions/{reportId}/{timestamp_safeName}
+    // Reads restricted to the report owner and authorized Authority/Admin users.
+    // Uploads restricted strictly to verified Authority/Admin users (5 MB & image MIME limits).
+    match /resolutions/{reportId}/{fileName} {
+      allow read: if isSignedIn()
+        && isValidId(reportId)
+        && isValidFileName(fileName)
+        && (isReportOwner(reportId) || isAuthority());
+
+      allow create, update: if isVerified()
+        && isValidId(reportId)
+        && isValidFileName(fileName)
+        && isAuthority()
+        && isValidImageUpload();
+
+      allow delete: if isVerified()
+        && isValidId(reportId)
+        && isValidFileName(fileName)
+        && isAdmin();
+    }
+  }
+}

@@ -1,0 +1,13 @@
+node_modules
+dist
+build
+coverage
+.git
+.gitignore
+.firebase
+.env*
+!.env.example
+*.log
+.DS_Store
+README.md
+walkthrough.md
