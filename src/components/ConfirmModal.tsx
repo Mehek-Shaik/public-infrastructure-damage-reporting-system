@@ -28,22 +28,22 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
       <div className="space-y-4">
         <div className="flex items-start gap-3">
           <div
-            className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+            className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border ${
               variant === "danger"
-                ? "bg-rose-50 text-rose-700"
-                : "bg-blue-50 text-blue-700"
+                ? "bg-[#EF4444]/15 text-[#FCA5A5] border-[#EF4444]/30"
+                : "bg-[#579BFF]/15 text-[#8DBDFF] border-[#579BFF]/30"
             }`}
           >
             <AlertTriangle size={18} />
           </div>
-          <p className="text-sm text-slate-600 leading-relaxed">{message}</p>
+          <p className="text-sm text-[#AAB5C8] leading-relaxed">{message}</p>
         </div>
-        <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+        <div className="flex items-center justify-end gap-2 pt-3 border-t border-white/10">
           <button
             type="button"
             onClick={onClose}
             disabled={isLoading}
-            className="px-4 py-2 rounded-lg text-xs font-semibold text-slate-700 border border-slate-300 hover:bg-slate-50 cursor-pointer disabled:opacity-50"
+            className="px-4 py-2 rounded-lg text-xs font-semibold text-[#F8FAFC] bg-white/5 border border-white/10 hover:bg-white/10 cursor-pointer disabled:opacity-50 transition-colors"
           >
             Cancel
           </button>
@@ -51,10 +51,10 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
             type="button"
             onClick={onConfirm}
             disabled={isLoading}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white cursor-pointer disabled:opacity-50 ${
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white cursor-pointer disabled:opacity-50 transition-colors ${
               variant === "danger"
-                ? "bg-rose-600 hover:bg-rose-700"
-                : "bg-blue-700 hover:bg-blue-800"
+                ? "bg-[#EF4444] hover:bg-red-500"
+                : "btn-brand"
             }`}
           >
             {isLoading && <Loader2 size={13} className="animate-spin" />}

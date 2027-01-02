@@ -96,19 +96,19 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
   const getStatusColor = (status: string) => {
     switch (status) {
       case "SUBMITTED":
-        return "#d97706";
+        return "#579BFF";
       case "UNDER_REVIEW":
-        return "#7c3aed";
+        return "#6655F5";
       case "ASSIGNED":
-        return "#1d4ed8";
+        return "#18C9B0";
       case "IN_PROGRESS":
-        return "#4f46e5";
+        return "#F97316";
       case "RESOLVED":
-        return "#059669";
+        return "#22C55E";
       case "REJECTED":
-        return "#dc2626";
+        return "#EF4444";
       default:
-        return "#0369a1";
+        return "#579BFF";
     }
   };
 
@@ -119,7 +119,7 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
     if (markerRef.current) {
       markerRef.current.setLatLng([lat, lng]);
     } else {
-      const icon = createPinIcon("#1d4ed8", true);
+      const icon = createPinIcon("#6655F5", true);
       const marker = L.marker([lat, lng], { icon, draggable: true }).addTo(map);
       marker.on("dragend", async (event) => {
         const pos = event.target.getLatLng();
@@ -266,13 +266,13 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
       titleEl.textContent = issue.title || issue.category;
       titleEl.style.fontSize = "13px";
       titleEl.style.fontWeight = "600";
-      titleEl.style.color = "#0f172a";
+      titleEl.style.color = "#F8FAFC";
       titleEl.style.marginBottom = "4px";
 
       const addrEl = document.createElement("div");
       addrEl.textContent = issue.address;
       addrEl.style.fontSize = "11px";
-      addrEl.style.color = "#475569";
+      addrEl.style.color = "#AAB5C8";
 
       popupDiv.append(statusEl, titleEl, addrEl);
       marker.bindPopup(popupDiv);
@@ -302,7 +302,7 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
   };
 
   return (
-    <div className="relative w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+    <div className="relative w-full rounded-xl overflow-hidden border border-white/10 bg-[#0B1326]">
       <div ref={mapContainerRef} style={{ height, width: "100%" }} />
 
       {mode === "picker" && (
@@ -312,18 +312,18 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
             id="btn-locate-me"
             onClick={handleUseCurrentLocation}
             disabled={isLocating}
-            className="inline-flex items-center gap-2 bg-white text-slate-900 hover:bg-slate-50 px-3.5 py-2 rounded-lg text-xs font-semibold shadow-sm border border-slate-300 transition-colors cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-2 bg-[#101A30]/95 backdrop-blur-sm text-[#F8FAFC] hover:bg-[#162340] px-3.5 py-2 rounded-lg text-xs font-semibold shadow-lg border border-white/15 transition-colors cursor-pointer disabled:opacity-60"
           >
             {isLocating ? (
-              <Loader2 size={14} className="animate-spin text-blue-700" />
+              <Loader2 size={14} className="animate-spin text-[#67E8D6]" />
             ) : (
-              <LocateFixed size={14} className="text-blue-700" />
+              <LocateFixed size={14} className="text-[#67E8D6]" />
             )}
             <span>{isLocating ? "Detecting location..." : "Use My Current Location"}</span>
           </button>
 
           {isGeocoding && (
-            <div className="bg-white/95 text-slate-700 text-xs px-2.5 py-1 rounded-md border border-slate-200 shadow-sm">
+            <div className="bg-[#101A30]/95 text-[#F8FAFC] text-xs px-2.5 py-1 rounded-md border border-white/15 shadow-sm">
               Resolving address...
             </div>
           )}
@@ -331,8 +331,8 @@ export const LeafletMap: React.FC<LeafletMapProps> = ({
       )}
 
       {mode === "picker" && (
-        <div className="absolute bottom-3 left-3 z-20 bg-slate-900/90 text-white px-3 py-1.5 rounded-lg text-xs flex items-center gap-2 max-w-[85%]">
-          <MapPin size={13} className="text-sky-300 shrink-0" />
+        <div className="absolute bottom-3 left-3 z-20 bg-[#05091B]/90 backdrop-blur-sm text-[#F8FAFC] border border-white/10 px-3 py-1.5 rounded-lg text-xs flex items-center gap-2 max-w-[85%]">
+          <MapPin size={13} className="text-[#67E8D6] shrink-0" />
           <span className="truncate">
             Click anywhere or drag the pin to place the damage site
           </span>

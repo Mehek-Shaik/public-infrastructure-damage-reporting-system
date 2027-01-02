@@ -109,11 +109,20 @@ export const AdminDashboard: React.FC = () => {
       count: c.count,
     })) || [];
 
+  const statusColorMap: Record<string, string> = {
+    SUBMITTED: "#579BFF",
+    UNDER_REVIEW: "#6655F5",
+    ASSIGNED: "#18C9B0",
+    IN_PROGRESS: "#F97316",
+    RESOLVED: "#22C55E",
+    REJECTED: "#EF4444",
+  };
+
   const statusData =
     analytics?.reportsByStatus.map((s) => ({
       name: s.status.replace(/_/g, " "),
       count: s.count,
-      color: s.color,
+      color: statusColorMap[s.status] || s.color,
     })) || [];
 
   const monthlyData = analytics?.monthlyTrend || [];
@@ -135,14 +144,14 @@ export const AdminDashboard: React.FC = () => {
             type="button"
             onClick={() => loadDashboard(true)}
             disabled={isRefreshing}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-[#F8FAFC] text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
           >
             <RefreshCw size={13} className={isRefreshing ? "animate-spin" : ""} />
             <span className="hidden sm:inline">Refresh</span>
           </button>
           <Link
             to="/admin/analytics"
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold"
+            className="btn-brand flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold"
           >
             <BarChart3 size={14} />
             <span>Analytics</span>
@@ -152,7 +161,7 @@ export const AdminDashboard: React.FC = () => {
     >
       <div className="space-y-6">
         {error && (
-          <div className="flex items-center gap-2.5 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs">
+          <div className="flex items-center gap-2.5 p-4 rounded-xl bg-[#EF4444]/10 border border-[#EF4444]/30 text-[#FCA5A5] text-xs">
             <AlertCircle size={16} className="shrink-0" />
             <span>{error}</span>
           </div>
@@ -160,105 +169,113 @@ export const AdminDashboard: React.FC = () => {
 
         {/* Primary KPI Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-1">
-            <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
+          <div className="surface-card surface-card-hover p-5 space-y-1.5">
+            <div className="flex items-center justify-between text-[#AAB5C8] text-xs font-semibold">
               <span>Total Citizens</span>
-              <Users size={16} className="text-blue-600" />
+              <span className="w-8 h-8 rounded-lg bg-[#579BFF]/15 text-[#579BFF] flex items-center justify-center">
+                <Users size={16} />
+              </span>
             </div>
-            <p className="text-3xl font-bold text-slate-900">{stats?.totalCitizens ?? 0}</p>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-3xl font-bold text-[#F8FAFC] tabular-nums">{stats?.totalCitizens ?? 0}</p>
+            <p className="text-[11px] text-[#AAB5C8]/80">
               {totalUsers} total accounts · {stats?.totalAdmins ?? 0} admins
             </p>
           </div>
 
-          <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-1">
-            <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
+          <div className="surface-card surface-card-hover p-5 space-y-1.5">
+            <div className="flex items-center justify-between text-[#AAB5C8] text-xs font-semibold">
               <span>Total Authorities</span>
-              <UserCheck size={16} className="text-indigo-600" />
+              <span className="w-8 h-8 rounded-lg bg-[#6655F5]/15 text-[#A59BFF] flex items-center justify-center">
+                <UserCheck size={16} />
+              </span>
             </div>
-            <p className="text-3xl font-bold text-slate-900">{stats?.totalAuthorities ?? 0}</p>
-            <p className="text-[11px] text-slate-400">Field officers registered</p>
+            <p className="text-3xl font-bold text-[#F8FAFC] tabular-nums">{stats?.totalAuthorities ?? 0}</p>
+            <p className="text-[11px] text-[#AAB5C8]/80">Field officers registered</p>
           </div>
 
-          <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-1">
-            <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
+          <div className="surface-card surface-card-hover p-5 space-y-1.5">
+            <div className="flex items-center justify-between text-[#AAB5C8] text-xs font-semibold">
               <span>Total Issues</span>
-              <AlertTriangle size={16} className="text-slate-600" />
+              <span className="w-8 h-8 rounded-lg bg-[#18C9B0]/15 text-[#18C9B0] flex items-center justify-center">
+                <AlertTriangle size={16} />
+              </span>
             </div>
-            <p className="text-3xl font-bold text-slate-900">{stats?.totalIssues ?? 0}</p>
-            <p className="text-[11px] text-slate-400">All recorded civic reports</p>
+            <p className="text-3xl font-bold text-[#F8FAFC] tabular-nums">{stats?.totalIssues ?? 0}</p>
+            <p className="text-[11px] text-[#AAB5C8]/80">All recorded civic reports</p>
           </div>
 
-          <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-1">
-            <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
+          <div className="surface-card surface-card-hover p-5 space-y-1.5">
+            <div className="flex items-center justify-between text-[#AAB5C8] text-xs font-semibold">
               <span>Avg Resolution Time</span>
-              <TrendingUp size={16} className="text-emerald-600" />
+              <span className="w-8 h-8 rounded-lg bg-[#22C55E]/15 text-[#4ADE80] flex items-center justify-center">
+                <TrendingUp size={16} />
+              </span>
             </div>
-            <p className="text-3xl font-bold text-emerald-700">{avgDaysDisplay}</p>
-            <p className="text-[11px] text-slate-400">{avgHoursSubtitle}</p>
+            <p className="text-3xl font-bold text-[#4ADE80] tabular-nums">{avgDaysDisplay}</p>
+            <p className="text-[11px] text-[#AAB5C8]/80">{avgHoursSubtitle}</p>
           </div>
         </div>
 
         {/* Status & Priority KPI Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          <div className="bg-white p-4 rounded-xl border border-amber-200 bg-amber-50/40">
-            <div className="flex items-center justify-between text-[11px] font-semibold text-amber-700 uppercase">
+          <div className="p-4 rounded-xl border border-[#579BFF]/30 bg-[#579BFF]/10">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-[#8DBDFF] uppercase tracking-wide">
               <span>Pending</span>
               <Clock size={14} />
             </div>
-            <p className="text-2xl font-bold text-amber-900 mt-1">{pendingTotal}</p>
+            <p className="text-2xl font-bold text-[#F8FAFC] tabular-nums mt-1">{pendingTotal}</p>
           </div>
 
-          <div className="bg-white p-4 rounded-xl border border-indigo-200 bg-indigo-50/40">
-            <div className="flex items-center justify-between text-[11px] font-semibold text-indigo-700 uppercase">
+          <div className="p-4 rounded-xl border border-[#F97316]/30 bg-[#F97316]/10">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-[#FDBA74] uppercase tracking-wide">
               <span>In Progress</span>
               <Wrench size={14} />
             </div>
-            <p className="text-2xl font-bold text-indigo-900 mt-1">{stats?.inProgressIssues ?? 0}</p>
+            <p className="text-2xl font-bold text-[#F8FAFC] tabular-nums mt-1">{stats?.inProgressIssues ?? 0}</p>
           </div>
 
-          <div className="bg-white p-4 rounded-xl border border-emerald-200 bg-emerald-50/40">
-            <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-700 uppercase">
+          <div className="p-4 rounded-xl border border-[#22C55E]/30 bg-[#22C55E]/10">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-[#86EFAC] uppercase tracking-wide">
               <span>Resolved</span>
               <CheckCircle2 size={14} />
             </div>
-            <p className="text-2xl font-bold text-emerald-900 mt-1">{stats?.resolvedIssues ?? 0}</p>
+            <p className="text-2xl font-bold text-[#F8FAFC] tabular-nums mt-1">{stats?.resolvedIssues ?? 0}</p>
           </div>
 
-          <div className="bg-white p-4 rounded-xl border border-rose-200 bg-rose-50/40">
-            <div className="flex items-center justify-between text-[11px] font-semibold text-rose-700 uppercase">
+          <div className="p-4 rounded-xl border border-[#EF4444]/30 bg-[#EF4444]/10">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-[#FCA5A5] uppercase tracking-wide">
               <span>Rejected</span>
               <XCircle size={14} />
             </div>
-            <p className="text-2xl font-bold text-rose-900 mt-1">{stats?.rejectedIssues ?? 0}</p>
+            <p className="text-2xl font-bold text-[#F8FAFC] tabular-nums mt-1">{stats?.rejectedIssues ?? 0}</p>
           </div>
 
-          <div className="bg-white p-4 rounded-xl border border-orange-200 bg-orange-50/40">
-            <div className="flex items-center justify-between text-[11px] font-semibold text-orange-700 uppercase">
+          <div className="p-4 rounded-xl border border-[#F97316]/30 bg-[#F97316]/12">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-[#FDBA74] uppercase tracking-wide">
               <span>High Priority</span>
               <Flame size={14} />
             </div>
-            <p className="text-2xl font-bold text-orange-900 mt-1">{stats?.highPriorityIssues ?? 0}</p>
+            <p className="text-2xl font-bold text-[#F8FAFC] tabular-nums mt-1">{stats?.highPriorityIssues ?? 0}</p>
           </div>
 
-          <div className="bg-white p-4 rounded-xl border border-red-200 bg-red-50/40">
-            <div className="flex items-center justify-between text-[11px] font-semibold text-red-700 uppercase">
+          <div className="p-4 rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/15">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-[#FCA5A5] uppercase tracking-wide">
               <span>Critical</span>
               <ShieldAlert size={14} />
             </div>
-            <p className="text-2xl font-bold text-red-900 mt-1">{stats?.criticalIssues ?? 0}</p>
+            <p className="text-2xl font-bold text-[#F8FAFC] tabular-nums mt-1">{stats?.criticalIssues ?? 0}</p>
           </div>
         </div>
 
         {/* Citizen Satisfaction Banner */}
-        <div className="bg-white p-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <div className="surface-card p-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/25 text-amber-300 flex items-center justify-center shrink-0">
               <Star size={19} />
             </div>
             <div>
-              <p className="text-xs font-bold text-slate-900">Citizen Satisfaction Rating</p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs font-bold text-[#F8FAFC]">Citizen Satisfaction Rating</p>
+              <p className="text-xs text-[#AAB5C8]">
                 {feedbackSummary.totalCount > 0
                   ? `${feedbackSummary.averageRating.toFixed(1)} / 5.0 average across ${feedbackSummary.totalCount} verified feedback submission(s)`
                   : "No citizen feedback ratings submitted yet."}
@@ -267,7 +284,7 @@ export const AdminDashboard: React.FC = () => {
           </div>
           <Link
             to="/admin/feedback"
-            className="text-xs font-semibold text-blue-700 hover:underline flex items-center gap-1"
+            className="text-xs font-semibold text-[#8DBDFF] hover:text-[#67E8D6] transition-colors flex items-center gap-1"
           >
             <span>View Feedback</span>
             <ArrowRight size={13} />
@@ -276,65 +293,126 @@ export const AdminDashboard: React.FC = () => {
 
         {/* Charts Row */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
-            <h2 className="text-sm font-bold text-slate-900">Issues by Category</h2>
+          <div className="surface-card p-5 space-y-3">
+            <h2 className="text-sm font-bold text-[#F8FAFC]">Issues by Category</h2>
             <div className="h-56 w-full">
               {categoryData.length > 0 ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={categoryData} layout="vertical" margin={{ left: 10, right: 16 }}>
-                    <XAxis type="number" tick={{ fontSize: 10, fill: "#64748b" }} allowDecimals={false} />
-                    <YAxis type="category" dataKey="name" tick={{ fontSize: 10, fill: "#334155" }} width={100} />
-                    <Tooltip />
-                    <Bar dataKey="count" fill="#2563eb" radius={[0, 4, 4, 0]} />
+                    <XAxis
+                      type="number"
+                      tick={{ fontSize: 10, fill: "#AAB5C8" }}
+                      axisLine={{ stroke: "rgba(148,163,184,0.2)" }}
+                      tickLine={false}
+                      allowDecimals={false}
+                    />
+                    <YAxis
+                      type="category"
+                      dataKey="name"
+                      tick={{ fontSize: 10, fill: "#AAB5C8" }}
+                      axisLine={{ stroke: "rgba(148,163,184,0.2)" }}
+                      tickLine={false}
+                      width={100}
+                    />
+                    <Tooltip
+                      cursor={{ fill: "rgba(255,255,255,0.04)" }}
+                      contentStyle={{
+                        backgroundColor: "#101A30",
+                        color: "#F8FAFC",
+                        borderRadius: "10px",
+                        fontSize: "12px",
+                        border: "1px solid rgba(148,163,184,0.25)",
+                      }}
+                      itemStyle={{ color: "#F8FAFC" }}
+                    />
+                    <Bar dataKey="count" fill="#579BFF" radius={[0, 4, 4, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="h-full flex items-center justify-center text-xs text-slate-400">
+                <div className="h-full flex items-center justify-center text-xs text-[#AAB5C8]/70">
                   No category data yet.
                 </div>
               )}
             </div>
           </div>
 
-          <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
-            <h2 className="text-sm font-bold text-slate-900">Issues by Status</h2>
+          <div className="surface-card p-5 space-y-3">
+            <h2 className="text-sm font-bold text-[#F8FAFC]">Issues by Status</h2>
             <div className="h-56 w-full">
               {statusData.length > 0 ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
-                    <Pie data={statusData} dataKey="count" nameKey="name" cx="50%" cy="50%" outerRadius={72} label>
+                    <Pie
+                      data={statusData}
+                      dataKey="count"
+                      nameKey="name"
+                      cx="50%"
+                      cy="50%"
+                      outerRadius={72}
+                      stroke="#101A30"
+                      strokeWidth={2}
+                      label={{ fill: "#F8FAFC", fontSize: 10 }}
+                    >
                       {statusData.map((entry, idx) => (
                         <Cell key={idx} fill={entry.color} />
                       ))}
                     </Pie>
-                    <Tooltip />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#101A30",
+                        color: "#F8FAFC",
+                        borderRadius: "10px",
+                        fontSize: "12px",
+                        border: "1px solid rgba(148,163,184,0.25)",
+                      }}
+                      itemStyle={{ color: "#F8FAFC" }}
+                    />
                   </PieChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="h-full flex items-center justify-center text-xs text-slate-400">
+                <div className="h-full flex items-center justify-center text-xs text-[#AAB5C8]/70">
                   No status data yet.
                 </div>
               )}
             </div>
           </div>
 
-          <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
-            <h2 className="text-sm font-bold text-slate-900">Monthly Trend</h2>
+          <div className="surface-card p-5 space-y-3">
+            <h2 className="text-sm font-bold text-[#F8FAFC]">Monthly Trend</h2>
             <div className="h-56 w-full">
               {monthlyData.length > 0 ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={monthlyData} margin={{ top: 8, right: 10, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                    <XAxis dataKey="month" tick={{ fontSize: 10, fill: "#64748b" }} />
-                    <YAxis tick={{ fontSize: 10, fill: "#64748b" }} allowDecimals={false} />
-                    <Tooltip />
-                    <Legend wrapperStyle={{ fontSize: "11px" }} />
-                    <Line type="monotone" dataKey="submitted" stroke="#2563eb" strokeWidth={2} name="Submitted" />
-                    <Line type="monotone" dataKey="resolved" stroke="#059669" strokeWidth={2} name="Resolved" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
+                    <XAxis
+                      dataKey="month"
+                      tick={{ fontSize: 10, fill: "#AAB5C8" }}
+                      axisLine={{ stroke: "rgba(148,163,184,0.2)" }}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      tick={{ fontSize: 10, fill: "#AAB5C8" }}
+                      axisLine={{ stroke: "rgba(148,163,184,0.2)" }}
+                      tickLine={false}
+                      allowDecimals={false}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#101A30",
+                        color: "#F8FAFC",
+                        borderRadius: "10px",
+                        fontSize: "12px",
+                        border: "1px solid rgba(148,163,184,0.25)",
+                      }}
+                      itemStyle={{ color: "#F8FAFC" }}
+                    />
+                    <Legend wrapperStyle={{ fontSize: "11px", color: "#AAB5C8" }} />
+                    <Line type="monotone" dataKey="submitted" stroke="#579BFF" strokeWidth={2.5} dot={{ r: 3 }} name="Submitted" />
+                    <Line type="monotone" dataKey="resolved" stroke="#22C55E" strokeWidth={2.5} dot={{ r: 3 }} name="Resolved" />
                   </LineChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="h-full flex items-center justify-center text-xs text-slate-400">
+                <div className="h-full flex items-center justify-center text-xs text-[#AAB5C8]/70">
                   No trend data yet.
                 </div>
               )}
@@ -344,34 +422,34 @@ export const AdminDashboard: React.FC = () => {
 
         {/* Triage Queue + Authority Workload */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div className="surface-card p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
-                <h2 className="text-sm font-bold text-slate-900">Triage & Assignment Queue</h2>
-                <p className="text-xs text-slate-500">{unassignedIssues.length} needing assignment or review</p>
+                <h2 className="text-sm font-bold text-[#F8FAFC]">Triage & Assignment Queue</h2>
+                <p className="text-xs text-[#AAB5C8]">{unassignedIssues.length} needing assignment or review</p>
               </div>
-              <Link to="/admin/issues" className="text-xs font-semibold text-blue-700 hover:underline">
+              <Link to="/admin/issues" className="text-xs font-semibold text-[#8DBDFF] hover:text-[#67E8D6] transition-colors">
                 View All
               </Link>
             </div>
 
             {isLoading ? (
-              <p className="text-xs text-slate-400 py-8 text-center">Loading queue...</p>
+              <p className="text-xs text-[#AAB5C8]/70 py-8 text-center">Loading queue...</p>
             ) : unassignedIssues.length === 0 ? (
-              <p className="text-xs text-slate-400 py-8 text-center">All active reports are assigned.</p>
+              <p className="text-xs text-[#AAB5C8]/70 py-8 text-center">All active reports are assigned.</p>
             ) : (
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-white/5">
                 {unassignedIssues.slice(0, 6).map((issue) => (
                   <div key={issue.id} className="py-3 flex items-center justify-between gap-3">
                     <div className="min-w-0 space-y-0.5">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-[10px] font-mono text-slate-400">#{formatShortId(issue.id)}</span>
-                        <span className="text-[10px] font-semibold text-blue-700">{getCategoryLabel(issue)}</span>
+                        <span className="text-[10px] font-mono text-[#AAB5C8]/80">#{formatShortId(issue.id)}</span>
+                        <span className="text-[10px] font-semibold text-[#8DBDFF]">{getCategoryLabel(issue)}</span>
                         <PriorityBadge priority={issue.priority} size="sm" />
                       </div>
                       <Link
                         to={`/issues/${issue.id}`}
-                        className="text-xs font-bold text-slate-900 hover:text-blue-700 truncate block"
+                        className="text-xs font-bold text-[#F8FAFC] hover:text-[#67E8D6] truncate block transition-colors"
                       >
                         {issue.title}
                       </Link>
@@ -379,7 +457,7 @@ export const AdminDashboard: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setAssignIssue(issue)}
-                      className="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-semibold shrink-0 cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-lg bg-[#6655F5]/20 border border-[#6655F5]/35 hover:bg-[#6655F5]/30 text-[#C4BDFF] text-[11px] font-semibold shrink-0 cursor-pointer transition-colors"
                     >
                       Assign
                     </button>
@@ -389,44 +467,44 @@ export const AdminDashboard: React.FC = () => {
             )}
           </div>
 
-          <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div className="surface-card p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
-                <h2 className="text-sm font-bold text-slate-900">Authority Workload</h2>
-                <p className="text-xs text-slate-500">Live assignment distribution across officers</p>
+                <h2 className="text-sm font-bold text-[#F8FAFC]">Authority Workload</h2>
+                <p className="text-xs text-[#AAB5C8]">Live assignment distribution across officers</p>
               </div>
-              <Link to="/admin/authorities" className="text-xs font-semibold text-blue-700 hover:underline">
+              <Link to="/admin/authorities" className="text-xs font-semibold text-[#8DBDFF] hover:text-[#67E8D6] transition-colors">
                 Manage
               </Link>
             </div>
 
             {!analytics || analytics.authoritiesPerformance.length === 0 ? (
-              <p className="text-xs text-slate-400 py-8 text-center">No authority accounts registered yet.</p>
+              <p className="text-xs text-[#AAB5C8]/70 py-8 text-center">No authority accounts registered yet.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="text-[10px] uppercase tracking-wider text-slate-400 border-b border-slate-100">
+                    <tr className="text-[10px] uppercase tracking-wider text-[#AAB5C8] border-b border-white/10">
                       <th className="py-2 pr-3">Officer</th>
                       <th className="py-2 px-2 text-center">Assigned</th>
                       <th className="py-2 px-2 text-center">Active</th>
                       <th className="py-2 pl-2 text-center">Resolved</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-white/5">
                     {analytics.authoritiesPerformance.map((a) => (
-                      <tr key={a.id}>
+                      <tr key={a.id} className="hover:bg-white/[0.03] transition-colors">
                         <td className="py-2.5 pr-3">
-                          <p className="font-semibold text-slate-900">{a.name}</p>
-                          <p className="text-[10px] text-slate-400">{a.email}</p>
+                          <p className="font-semibold text-[#F8FAFC]">{a.name}</p>
+                          <p className="text-[10px] text-[#AAB5C8]/80">{a.email}</p>
                         </td>
-                        <td className="py-2.5 px-2 text-center font-mono font-bold text-slate-700">
+                        <td className="py-2.5 px-2 text-center font-mono font-bold text-[#67E8D6]">
                           {a.assignedCount}
                         </td>
-                        <td className="py-2.5 px-2 text-center font-mono font-bold text-indigo-700">
+                        <td className="py-2.5 px-2 text-center font-mono font-bold text-[#FDBA74]">
                           {a.inProgressCount}
                         </td>
-                        <td className="py-2.5 pl-2 text-center font-mono font-bold text-emerald-700">
+                        <td className="py-2.5 pl-2 text-center font-mono font-bold text-[#86EFAC]">
                           {a.resolvedCount}
                         </td>
                       </tr>

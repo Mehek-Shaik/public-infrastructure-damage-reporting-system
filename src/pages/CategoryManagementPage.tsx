@@ -147,7 +147,7 @@ export const CategoryManagementPage: React.FC = () => {
             type="button"
             onClick={handleSeedDefaults}
             disabled={isSaving}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-[#F8FAFC] text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
           >
             <Layers size={14} />
             <span className="hidden sm:inline">Load Standard 9</span>
@@ -156,7 +156,7 @@ export const CategoryManagementPage: React.FC = () => {
             type="button"
             id="btn-add-category"
             onClick={openCreateModal}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold cursor-pointer"
+            className="btn-brand flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
           >
             <Plus size={15} />
             <span>Add Category</span>
@@ -167,28 +167,28 @@ export const CategoryManagementPage: React.FC = () => {
       <div className="space-y-5">
 
       {error && (
-        <div className="flex items-center gap-2 p-3.5 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-2xl">
+        <div className="flex items-center gap-2 p-3.5 text-xs text-[#FCA5A5] bg-[#EF4444]/10 border border-[#EF4444]/30 rounded-xl">
           <AlertCircle size={16} className="shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {successMsg && (
-        <div className="flex items-center gap-2 p-3.5 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-2xl">
+        <div className="flex items-center gap-2 p-3.5 text-xs text-[#86EFAC] bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-xl">
           <CheckCircle2 size={16} className="shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {/* Categories Table */}
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
+      <div className="surface-card overflow-hidden">
         {isLoading ? (
-          <div className="py-16 text-center text-slate-400 text-xs">Loading categories...</div>
+          <div className="py-16 text-center text-[#AAB5C8] text-xs">Loading categories...</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100 bg-slate-50/60 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <tr className="border-b border-white/10 bg-[#0B1326] text-[11px] font-bold uppercase tracking-wider text-[#AAB5C8]">
                   <th className="py-3.5 px-6">Category Name</th>
                   <th className="py-3.5 px-6">Description</th>
                   <th className="py-3.5 px-6 text-center">Active Status</th>
@@ -196,13 +196,13 @@ export const CategoryManagementPage: React.FC = () => {
                   <th className="py-3.5 px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs">
+              <tbody className="divide-y divide-white/5 text-xs">
                 {categories.map((cat) => (
-                  <tr key={cat.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-4 px-6 font-bold text-slate-900 whitespace-nowrap">
+                  <tr key={cat.id} className="hover:bg-white/[0.03] transition-colors">
+                    <td className="py-4 px-6 font-bold text-[#F8FAFC] whitespace-nowrap">
                       {cat.name}
                     </td>
-                    <td className="py-4 px-6 text-slate-600 max-w-md">
+                    <td className="py-4 px-6 text-[#AAB5C8] max-w-md">
                       {cat.description || "No description"}
                     </td>
                     <td className="py-4 px-6 text-center whitespace-nowrap">
@@ -211,8 +211,8 @@ export const CategoryManagementPage: React.FC = () => {
                         onClick={() => toggleActive(cat)}
                         className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
                           cat.active
-                            ? "bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100"
-                            : "bg-slate-100 text-slate-500 border-slate-300 hover:bg-slate-200"
+                            ? "bg-[#22C55E]/15 text-[#86EFAC] border-[#22C55E]/35 hover:bg-[#22C55E]/25"
+                            : "bg-white/5 text-[#AAB5C8] border-white/15 hover:bg-white/10"
                         }`}
                       >
                         {cat.active ? (
@@ -226,8 +226,8 @@ export const CategoryManagementPage: React.FC = () => {
                         )}
                       </button>
                     </td>
-                    <td className="py-4 px-6 text-center font-mono font-bold text-slate-700 whitespace-nowrap">
-                      <span className="bg-slate-100 px-2 py-0.5 rounded text-xs">
+                    <td className="py-4 px-6 text-center font-mono font-bold text-[#F8FAFC] whitespace-nowrap">
+                      <span className="bg-white/10 border border-white/10 px-2 py-0.5 rounded text-xs">
                         {cat.issueCount || 0}
                       </span>
                     </td>
@@ -235,7 +235,7 @@ export const CategoryManagementPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => openEditModal(cat)}
-                        className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                        className="p-1.5 text-[#AAB5C8] hover:text-[#8DBDFF] hover:bg-[#579BFF]/15 rounded-lg transition-colors cursor-pointer"
                         title="Edit category"
                       >
                         <Edit2 size={15} />
@@ -243,7 +243,7 @@ export const CategoryManagementPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setDeleteTarget(cat)}
-                        className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                        className="p-1.5 text-[#AAB5C8]/80 hover:text-[#FCA5A5] hover:bg-[#EF4444]/15 rounded-lg transition-colors cursor-pointer"
                         title="Delete category"
                       >
                         <Trash2 size={15} />
@@ -267,7 +267,7 @@ export const CategoryManagementPage: React.FC = () => {
       >
         <form onSubmit={handleSave} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-[#AAB5C8] uppercase tracking-wider mb-1.5">
               Category Name *
             </label>
             <input
@@ -277,12 +277,12 @@ export const CategoryManagementPage: React.FC = () => {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Water Main Leakage"
-              className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="input-midnight w-full text-xs rounded-xl px-3.5 py-2.5"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-[#AAB5C8] uppercase tracking-wider mb-1.5">
               Description & Guidelines
             </label>
             <textarea
@@ -291,7 +291,7 @@ export const CategoryManagementPage: React.FC = () => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Guidelines for citizens when reporting this type of issue..."
-              className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="input-midnight w-full text-xs rounded-xl p-3"
             />
           </div>
 
@@ -301,19 +301,19 @@ export const CategoryManagementPage: React.FC = () => {
               id="checkbox-cat-active"
               checked={active}
               onChange={(e) => setActive(e.target.checked)}
-              className="w-4 h-4 text-blue-600 rounded cursor-pointer"
+              className="w-4 h-4 accent-[#6655F5] rounded cursor-pointer"
             />
-            <label htmlFor="checkbox-cat-active" className="text-xs font-medium text-slate-700 cursor-pointer">
+            <label htmlFor="checkbox-cat-active" className="text-xs font-medium text-[#F8FAFC] cursor-pointer">
               Active (Visible in citizen reporting form)
             </label>
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+          <div className="flex items-center justify-end gap-2 pt-3 border-t border-white/10">
             <button
               type="button"
               onClick={() => setModalOpen(false)}
               disabled={isSaving}
-              className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+              className="px-4 py-2 text-xs font-semibold text-[#AAB5C8] hover:text-[#F8FAFC] hover:bg-white/10 rounded-xl transition-colors cursor-pointer"
             >
               Cancel
             </button>
@@ -321,7 +321,7 @@ export const CategoryManagementPage: React.FC = () => {
               type="submit"
               id="btn-save-category"
               disabled={isSaving}
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+              className="btn-brand flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl cursor-pointer disabled:opacity-50"
             >
               {isSaving ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
               <span>{editingCategory ? "Save Changes" : "Create Category"}</span>

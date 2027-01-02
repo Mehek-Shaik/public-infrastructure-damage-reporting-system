@@ -119,7 +119,7 @@ export const StatusUpdateModal: React.FC<StatusUpdateModalProps> = ({
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
-          <div className="flex items-center gap-2 p-3 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl">
+          <div className="flex items-center gap-2 p-3 text-xs text-[#FCA5A5] bg-[#EF4444]/12 border border-[#EF4444]/35 rounded-xl">
             <AlertCircle size={15} className="shrink-0" />
             <span>{error}</span>
           </div>
@@ -127,19 +127,19 @@ export const StatusUpdateModal: React.FC<StatusUpdateModalProps> = ({
 
         <div>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-slate-700 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-[#AAB5C8] uppercase tracking-wider">
               Current Status:
             </span>
             <StatusBadge status={currentStatus} size="sm" />
           </div>
 
-          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
+          <label className="block text-xs font-semibold text-[#AAB5C8] uppercase tracking-wider mb-2">
             Select Next Workflow Status *
           </label>
 
           {selectableStatuses.length === 0 ? (
-            <div className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-600">
-              <Info size={16} className="text-slate-400 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2.5 p-3 rounded-xl border border-white/10 bg-[#0B1326] text-xs text-[#AAB5C8]">
+              <Info size={16} className="text-[#8DBDFF] shrink-0 mt-0.5" />
               <span>
                 This report is already in a terminal status ({currentStatus.replace(/_/g, " ")}). No further workflow transitions are permitted for your role.
               </span>
@@ -151,8 +151,8 @@ export const StatusUpdateModal: React.FC<StatusUpdateModalProps> = ({
                   key={st.value}
                   className={`flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-all ${
                     newStatus === st.value
-                      ? "border-blue-500 bg-blue-50/60 shadow-xs"
-                      : "border-slate-200 hover:bg-slate-50"
+                      ? "border-[#6655F5] bg-[#6655F5]/15 ring-1 ring-[#6655F5]/40"
+                      : "border-white/10 bg-[#0B1326] hover:border-white/20 hover:bg-[#131f3a]"
                   }`}
                 >
                   <input
@@ -161,14 +161,14 @@ export const StatusUpdateModal: React.FC<StatusUpdateModalProps> = ({
                     value={st.value}
                     checked={newStatus === st.value}
                     onChange={() => setNewStatus(st.value)}
-                    className="mt-0.5 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                    className="mt-0.5 accent-[#6655F5] cursor-pointer"
                   />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1">
-                      <span className="text-xs font-bold text-slate-900">{st.label}</span>
+                      <span className="text-xs font-bold text-[#F8FAFC]">{st.label}</span>
                       <StatusBadge status={st.value} size="sm" />
                     </div>
-                    <p className="text-[10px] text-slate-500 mt-0.5 leading-snug">{st.desc}</p>
+                    <p className="text-[10px] text-[#AAB5C8] mt-0.5 leading-snug">{st.desc}</p>
                   </div>
                 </label>
               ))}
@@ -176,7 +176,7 @@ export const StatusUpdateModal: React.FC<StatusUpdateModalProps> = ({
           )}
 
           {!isAdmin && selectableStatuses.length > 0 && (
-            <p className="mt-2 text-[11px] text-slate-500">
+            <p className="mt-2 text-[11px] text-[#AAB5C8]">
               Workflow: SUBMITTED → UNDER REVIEW → ASSIGNED → IN PROGRESS → RESOLVED (or REJECTED during review/assignment).
             </p>
           )}
@@ -184,12 +184,12 @@ export const StatusUpdateModal: React.FC<StatusUpdateModalProps> = ({
 
         {/* Rejection Reason notice if REJECTED is selected */}
         {newStatus === "REJECTED" && (
-          <div className="p-3 bg-red-50/80 border border-red-200 rounded-xl space-y-1.5">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-red-800">
-              <XCircle size={14} className="text-red-600" />
+          <div className="p-3 bg-[#EF4444]/12 border border-[#EF4444]/35 rounded-xl space-y-1.5">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#FCA5A5]">
+              <XCircle size={14} className="text-[#EF4444]" />
               <span>Rejection Reason Required</span>
             </div>
-            <p className="text-[11px] text-red-600">
+            <p className="text-[11px] text-[#FECACA]/90">
               Please state clearly in the remarks below why this damage report is rejected (e.g. out of jurisdiction, private property, duplicate submission, or unverified location).
             </p>
           </div>
@@ -197,15 +197,15 @@ export const StatusUpdateModal: React.FC<StatusUpdateModalProps> = ({
 
         {/* Resolution Proof Section when RESOLVED is selected */}
         {newStatus === "RESOLVED" && (
-          <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-2xl space-y-3.5 animate-in fade-in duration-150">
-            <div className="flex items-center gap-2 text-xs font-bold text-emerald-900">
-              <CheckSquare size={16} className="text-emerald-600" />
+          <div className="p-4 bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-2xl space-y-3.5 animate-in fade-in duration-150">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#86EFAC]">
+              <CheckSquare size={16} className="text-[#22C55E]" />
               <span>Resolution Proof & Completion Verification</span>
             </div>
 
             <div className="space-y-3">
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-[11px] font-bold text-[#AAB5C8] uppercase tracking-wider mb-1">
                   Resolution Remarks & Outcome *
                 </label>
                 <textarea
@@ -214,21 +214,21 @@ export const StatusUpdateModal: React.FC<StatusUpdateModalProps> = ({
                   value={resolutionRemarks}
                   onChange={(e) => setResolutionRemarks(e.target.value)}
                   placeholder="Describe repair actions performed (e.g., Cold-mix asphalt applied, roller compacted, tested for level surface; barrier removed)..."
-                  className="w-full text-xs bg-white border border-slate-300 rounded-xl p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full text-xs input-midnight rounded-xl p-2.5"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center justify-between">
+                <label className="block text-[11px] font-bold text-[#AAB5C8] uppercase tracking-wider mb-1 flex items-center justify-between">
                   <span className="flex items-center gap-1">
-                    <Image size={13} className="text-slate-500" />
+                    <Image size={13} className="text-[#67E8D6]" />
                     <span>Resolution Proof Photo (Optional)</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={isUploadingPhoto}
-                    className="flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer"
+                    className="flex items-center gap-1 text-[11px] font-semibold text-[#86EFAC] hover:text-emerald-200 cursor-pointer"
                   >
                     <Upload size={12} />
                     <span>{isUploadingPhoto ? "Uploading..." : "Upload from Device"}</span>
@@ -262,13 +262,13 @@ export const StatusUpdateModal: React.FC<StatusUpdateModalProps> = ({
                     value={resolutionImageUrl}
                     onChange={(e) => setResolutionImageUrl(e.target.value)}
                     placeholder="https://... or upload photo from device"
-                    className="flex-1 text-xs bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="flex-1 text-xs input-midnight rounded-xl px-3 py-2"
                   />
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={isUploadingPhoto}
-                    className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="px-3 py-2 bg-[#162340] hover:bg-[#1e2f54] text-[#F8FAFC] text-xs font-semibold rounded-xl border border-white/15 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     {isUploadingPhoto ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
                     <span>File</span>
@@ -276,23 +276,23 @@ export const StatusUpdateModal: React.FC<StatusUpdateModalProps> = ({
                 </div>
 
                 {resolutionImageUrl && (
-                  <div className="mt-2 flex items-center justify-between gap-3 p-2 bg-white rounded-xl border border-emerald-200">
+                  <div className="mt-2 flex items-center justify-between gap-3 p-2 bg-[#0B1326] rounded-xl border border-[#22C55E]/30">
                     <div className="flex items-center gap-3 min-w-0">
                       <img
                         src={resolutionImageUrl}
                         alt="Resolution Preview"
                         referrerPolicy="no-referrer"
-                        className="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0"
+                        className="w-12 h-12 rounded-lg object-cover border border-white/15 shrink-0"
                       />
-                      <div className="text-[11px] text-slate-600 min-w-0">
-                        <p className="font-semibold text-emerald-800">Resolution Photo Attached</p>
-                        <p className="text-[10px] text-slate-400 truncate max-w-xs">{resolutionImageUrl}</p>
+                      <div className="text-[11px] text-[#AAB5C8] min-w-0">
+                        <p className="font-semibold text-[#86EFAC]">Resolution Photo Attached</p>
+                        <p className="text-[10px] text-[#AAB5C8] truncate max-w-xs">{resolutionImageUrl}</p>
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => setResolutionImageUrl("")}
-                      className="text-xs text-rose-600 hover:text-rose-800 font-semibold px-2 py-1 cursor-pointer"
+                      className="text-xs text-[#FCA5A5] hover:text-red-300 font-semibold px-2 py-1 cursor-pointer"
                     >
                       Remove
                     </button>
@@ -301,8 +301,8 @@ export const StatusUpdateModal: React.FC<StatusUpdateModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1">
-                  <Calendar size={13} className="text-slate-500" />
+                <label className="block text-[11px] font-bold text-[#AAB5C8] uppercase tracking-wider mb-1 flex items-center gap-1">
+                  <Calendar size={13} className="text-[#67E8D6]" />
                   <span>Completion Date & Time</span>
                 </label>
                 <input
@@ -310,7 +310,7 @@ export const StatusUpdateModal: React.FC<StatusUpdateModalProps> = ({
                   id="input-resolution-date"
                   value={resolutionDate}
                   onChange={(e) => setResolutionDate(e.target.value)}
-                  className="w-full sm:w-64 text-xs bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full sm:w-64 text-xs input-midnight rounded-xl px-3 py-2"
                 />
               </div>
             </div>
@@ -319,7 +319,7 @@ export const StatusUpdateModal: React.FC<StatusUpdateModalProps> = ({
 
         {/* General Audit Remarks */}
         <div>
-          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-semibold text-[#AAB5C8] uppercase tracking-wider mb-1.5">
             {newStatus === "REJECTED"
               ? "Rejection Reason (Strictly Required) *"
               : newStatus === "RESOLVED"
@@ -337,16 +337,16 @@ export const StatusUpdateModal: React.FC<StatusUpdateModalProps> = ({
                 ? "State detailed rejection reason..."
                 : "Explain progress or reason for transitioning this status..."
             }
-            className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full text-xs input-midnight rounded-xl p-3"
           />
         </div>
 
-        <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+        <div className="flex items-center justify-end gap-2 pt-3 border-t border-white/10">
           <button
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold text-[#AAB5C8] hover:text-[#F8FAFC] hover:bg-white/10 rounded-xl transition-colors cursor-pointer"
           >
             Cancel
           </button>
@@ -354,12 +354,12 @@ export const StatusUpdateModal: React.FC<StatusUpdateModalProps> = ({
             type="submit"
             id="btn-confirm-status"
             disabled={isSubmitting || newStatus === currentStatus}
-            className={`flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white rounded-xl shadow-xs transition-colors cursor-pointer disabled:opacity-50 ${
+            className={`flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white rounded-xl transition-colors cursor-pointer disabled:opacity-50 ${
               newStatus === "RESOLVED"
-                ? "bg-emerald-600 hover:bg-emerald-700"
+                ? "bg-[#16A34A] hover:bg-[#22C55E]"
                 : newStatus === "REJECTED"
-                ? "bg-rose-600 hover:bg-rose-700"
-                : "bg-blue-600 hover:bg-blue-700"
+                ? "bg-[#DC2626] hover:bg-[#EF4444]"
+                : "btn-brand"
             }`}
           >
             {isSubmitting ? (

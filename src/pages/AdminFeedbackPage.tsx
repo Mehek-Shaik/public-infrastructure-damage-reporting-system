@@ -61,7 +61,7 @@ export const AdminFeedbackPage: React.FC = () => {
         <button
           type="button"
           onClick={loadFeedback}
-          className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-semibold text-[#F8FAFC] cursor-pointer transition-colors"
         >
           <RefreshCw size={13} className={isLoading ? "animate-spin" : ""} />
           <span>Refresh</span>
@@ -70,22 +70,22 @@ export const AdminFeedbackPage: React.FC = () => {
     >
       <div className="space-y-6">
         {error && (
-          <div className="flex items-center gap-2 p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800">
+          <div className="flex items-center gap-2 p-4 rounded-xl bg-[#EF4444]/10 border border-[#EF4444]/30 text-xs text-[#FCA5A5]">
             <AlertCircle size={16} className="shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div className="bg-white p-6 rounded-xl border border-slate-200 flex flex-col justify-center space-y-2">
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+          <div className="surface-card p-6 flex flex-col justify-center space-y-2">
+            <p className="text-xs font-semibold text-[#AAB5C8] uppercase tracking-wide">
               Average Satisfaction
             </p>
             <div className="flex items-baseline gap-2">
-              <p className="text-4xl font-bold text-slate-900">
+              <p className="text-4xl font-bold text-[#F8FAFC] tabular-nums">
                 {totalCount > 0 ? averageRating.toFixed(1) : "—"}
               </p>
-              <span className="text-sm text-slate-400">/ 5.0</span>
+              <span className="text-sm text-[#AAB5C8]/80">/ 5.0</span>
             </div>
             <div className="flex items-center gap-1 pt-1">
               {[1, 2, 3, 4, 5].map((star) => (
@@ -95,30 +95,53 @@ export const AdminFeedbackPage: React.FC = () => {
                   className={
                     totalCount > 0 && star <= Math.round(averageRating)
                       ? "fill-amber-400 text-amber-400"
-                      : "text-slate-200"
+                      : "text-white/20"
                   }
                 />
               ))}
             </div>
-            <p className="text-xs text-slate-500 pt-1">
+            <p className="text-xs text-[#AAB5C8] pt-1">
               {totalCount} verified feedback submission{totalCount === 1 ? "" : "s"}
             </p>
           </div>
 
-          <div className="bg-white p-5 rounded-xl border border-slate-200 lg:col-span-2 space-y-3">
-            <h2 className="text-sm font-bold text-slate-900">Rating Distribution</h2>
+          <div className="surface-card p-5 lg:col-span-2 space-y-3">
+            <h2 className="text-sm font-bold text-[#F8FAFC]">Rating Distribution</h2>
             <div className="h-44 w-full">
               {totalCount > 0 ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={distributionData} layout="vertical" margin={{ left: 0, right: 16 }}>
-                    <XAxis type="number" tick={{ fontSize: 11, fill: "#64748b" }} allowDecimals={false} />
-                    <YAxis type="category" dataKey="label" tick={{ fontSize: 11, fill: "#334155" }} width={40} />
-                    <Tooltip />
-                    <Bar dataKey="count" fill="#f59e0b" radius={[0, 5, 5, 0]} />
+                    <XAxis
+                      type="number"
+                      tick={{ fontSize: 11, fill: "#AAB5C8" }}
+                      axisLine={{ stroke: "rgba(148,163,184,0.2)" }}
+                      tickLine={false}
+                      allowDecimals={false}
+                    />
+                    <YAxis
+                      type="category"
+                      dataKey="label"
+                      tick={{ fontSize: 11, fill: "#AAB5C8" }}
+                      axisLine={{ stroke: "rgba(148,163,184,0.2)" }}
+                      tickLine={false}
+                      width={40}
+                    />
+                    <Tooltip
+                      cursor={{ fill: "rgba(255,255,255,0.04)" }}
+                      contentStyle={{
+                        backgroundColor: "#101A30",
+                        color: "#F8FAFC",
+                        borderRadius: "10px",
+                        fontSize: "12px",
+                        border: "1px solid rgba(148,163,184,0.25)",
+                      }}
+                      itemStyle={{ color: "#F8FAFC" }}
+                    />
+                    <Bar dataKey="count" fill="#F59E0B" radius={[0, 5, 5, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="h-full flex items-center justify-center text-xs text-slate-400">
+                <div className="h-full flex items-center justify-center text-xs text-[#AAB5C8]/70">
                   No citizen ratings submitted yet.
                 </div>
               )}
@@ -126,49 +149,49 @@ export const AdminFeedbackPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-            <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <MessageSquareHeart size={16} className="text-blue-700" />
+        <div className="surface-card overflow-hidden">
+          <div className="px-5 py-4 border-b border-white/10 bg-[#0B1326] flex items-center justify-between">
+            <h2 className="text-sm font-bold text-[#F8FAFC] flex items-center gap-2">
+              <MessageSquareHeart size={16} className="text-[#18C9B0]" />
               <span>Submitted Feedback</span>
             </h2>
-            <span className="text-xs text-slate-400">{totalCount} entries</span>
+            <span className="text-xs text-[#AAB5C8]">{totalCount} entries</span>
           </div>
 
           {isLoading ? (
-            <div className="py-12 text-center text-xs text-slate-400">Loading feedback...</div>
+            <div className="py-12 text-center text-xs text-[#AAB5C8]">Loading feedback...</div>
           ) : items.length === 0 ? (
-            <div className="py-12 text-center text-xs text-slate-400">
+            <div className="py-12 text-center text-xs text-[#AAB5C8]">
               Citizens can submit one rating per resolved report. Submissions will appear here automatically.
             </div>
           ) : (
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-white/5">
               {items.map((item) => (
-                <div key={item.id} className="p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div key={item.id} className="p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-white/[0.03] transition-colors">
                   <div className="space-y-1.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-bold text-slate-900">{item.citizenName}</span>
+                      <span className="text-sm font-bold text-[#F8FAFC]">{item.citizenName}</span>
                       <div className="flex items-center gap-0.5">
                         {[1, 2, 3, 4, 5].map((s) => (
                           <Star
                             key={s}
                             size={13}
-                            className={s <= item.rating ? "fill-amber-400 text-amber-400" : "text-slate-200"}
+                            className={s <= item.rating ? "fill-amber-400 text-amber-400" : "text-white/20"}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] font-mono text-slate-400">
+                      <span className="text-[11px] font-mono text-[#AAB5C8]/80">
                         {formatDate(item.createdAt, true)}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-xs text-[#AAB5C8] leading-relaxed">
                       {item.comment ? item.comment : "No written comment provided."}
                     </p>
                   </div>
 
                   <Link
                     to={`/issues/${item.reportId}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline shrink-0"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#8DBDFF] hover:text-[#67E8D6] transition-colors shrink-0"
                   >
                     <span>Report #{formatShortId(item.reportId)}</span>
                     <ArrowRight size={12} />

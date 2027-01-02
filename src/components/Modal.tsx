@@ -45,22 +45,22 @@ export const Modal: React.FC<ModalProps> = ({
   return (
     <div
       id="modal-backdrop"
-      className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 overflow-y-auto bg-[#020510]/75 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
         id="modal-card"
-        className={`relative w-full ${widthClass} bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all animate-in fade-in zoom-in-95 duration-150`}
+        className={`relative w-full ${widthClass} bg-[#101A30] rounded-2xl shadow-2xl shadow-black/50 border border-white/10 overflow-hidden transform transition-all animate-in fade-in zoom-in-95 duration-150`}
       >
-        <div className="flex items-start justify-between px-6 py-5 border-b border-slate-100 bg-slate-50/50">
+        <div className="flex items-start justify-between px-6 py-5 border-b border-white/10 bg-[#0B1326]">
           <div>
-            <h3 id="modal-title" className="text-lg font-semibold text-slate-900">
+            <h3 id="modal-title" className="text-lg font-semibold text-[#F8FAFC]">
               {title}
             </h3>
             {subtitle && (
-              <p id="modal-subtitle" className="text-xs text-slate-500 mt-0.5">
+              <p id="modal-subtitle" className="text-xs text-[#AAB5C8] mt-0.5">
                 {subtitle}
               </p>
             )}
@@ -68,13 +68,13 @@ export const Modal: React.FC<ModalProps> = ({
           <button
             id="modal-close-btn"
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-700 hover:bg-slate-100 p-1.5 rounded-lg transition-colors cursor-pointer"
+            className="text-[#AAB5C8] hover:text-[#F8FAFC] hover:bg-white/10 p-1.5 rounded-lg transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X size={18} />
           </button>
         </div>
-        <div className="p-6">{children}</div>
+        <div className="p-6 text-[#F8FAFC]">{children}</div>
       </div>
     </div>
   );

@@ -46,24 +46,24 @@ export const CitizenLayout: React.FC<CitizenLayoutProps> = ({
   };
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+    `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 whitespace-nowrap ${
       isActive
-        ? "bg-blue-50 text-blue-800"
-        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+        ? "nav-active-pill text-[#F8FAFC]"
+        : "border border-transparent text-[#AAB5C8] hover:bg-white/5 hover:text-[#F8FAFC]"
     }`;
 
   const renderSidebarContent = () => (
-    <div className="flex flex-col h-full bg-white">
-      <div className="h-16 px-5 border-b border-slate-200 flex items-center justify-between shrink-0">
-        <Link to="/" className="flex items-center gap-2.5 text-slate-900">
-          <div className="w-8 h-8 rounded-lg bg-blue-700 text-white flex items-center justify-center shrink-0">
-            <Building2 size={18} />
+    <div className="flex flex-col h-full bg-[#080F24]">
+      <div className="h-16 px-5 border-b border-white/10 flex items-center justify-between shrink-0">
+        <Link to="/" className="flex items-center gap-2.5 text-[#F8FAFC]">
+          <div className="w-8 h-8 rounded-lg bg-gradient-brand text-white flex items-center justify-center shrink-0 shadow-[0_6px_16px_-6px_rgba(102,85,245,0.65)]">
+            <Building2 size={17} />
           </div>
           <div className="leading-tight min-w-0">
-            <span className="font-display text-sm font-bold tracking-tight block whitespace-nowrap">
+            <span className="font-display text-sm font-bold tracking-tight block whitespace-nowrap text-[#F8FAFC]">
               Public Infrastructure
             </span>
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-700 block">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#18C9B0] block">
               Citizen Portal
             </span>
           </div>
@@ -72,7 +72,7 @@ export const CitizenLayout: React.FC<CitizenLayoutProps> = ({
           type="button"
           onClick={() => setSidebarOpen(false)}
           aria-label="Close sidebar"
-          className="lg:hidden p-1.5 rounded-md text-slate-500 hover:bg-slate-100 cursor-pointer"
+          className="lg:hidden p-1.5 rounded-md text-[#AAB5C8] hover:text-[#F8FAFC] hover:bg-white/5 cursor-pointer"
         >
           <X size={18} />
         </button>
@@ -93,20 +93,20 @@ export const CitizenLayout: React.FC<CitizenLayoutProps> = ({
         ))}
 
         {user?.role === "ADMIN" && (
-          <div className="pt-4 mt-4 border-t border-slate-100">
+          <div className="pt-4 mt-4 border-t border-white/10">
             <Link
               to="/admin"
-              className="flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-500 hover:text-slate-900"
+              className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#A59BFF] hover:bg-white/5 hover:text-[#F8FAFC] transition-colors"
             >
               <span>Switch to Admin Portal</span>
             </Link>
           </div>
         )}
         {user?.role === "AUTHORITY" && (
-          <div className="pt-4 mt-4 border-t border-slate-100">
+          <div className="pt-4 mt-4 border-t border-white/10">
             <Link
               to="/authority"
-              className="flex items-center justify-between px-3 py-2 text-xs font-medium text-slate-500 hover:text-slate-900"
+              className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#579BFF] hover:bg-white/5 hover:text-[#F8FAFC] transition-colors"
             >
               <span>Switch to Authority Queue</span>
             </Link>
@@ -114,17 +114,17 @@ export const CitizenLayout: React.FC<CitizenLayoutProps> = ({
         )}
       </nav>
 
-      <div className="p-4 border-t border-slate-200 space-y-3 shrink-0">
+      <div className="p-4 border-t border-white/10 space-y-3 shrink-0 bg-[#070D20]">
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-slate-900 truncate">{user?.name || "Citizen"}</p>
-          <p className="text-xs text-slate-500 truncate">
+          <p className="text-sm font-semibold text-[#F8FAFC] truncate">{user?.name || "Citizen"}</p>
+          <p className="text-xs text-[#AAB5C8] truncate">
             {user?.email || ""} · {user?.role || "CITIZEN"}
           </p>
         </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 text-xs font-semibold transition-colors cursor-pointer"
+          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-white/15 bg-[#101A30] text-[#F8FAFC] hover:bg-[#192848] hover:border-white/25 text-xs font-semibold transition-colors cursor-pointer"
         >
           <LogOut size={14} />
           <span>Sign Out</span>
@@ -134,9 +134,9 @@ export const CitizenLayout: React.FC<CitizenLayoutProps> = ({
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen bg-[#05091B] text-[#F8FAFC] flex">
       {/* Desktop Fixed Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 border-r border-slate-200 z-30">
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 border-r border-white/10 z-30">
         {renderSidebarContent()}
       </aside>
 
@@ -144,11 +144,11 @@ export const CitizenLayout: React.FC<CitizenLayoutProps> = ({
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-slate-900/40"
+            className="fixed inset-0 bg-[#05091B]/75 backdrop-blur-xs"
             onClick={() => setSidebarOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative w-72 max-w-[85vw] h-full shadow-xl border-r border-slate-200 z-10">
+          <aside className="relative w-72 max-w-[85vw] h-full shadow-2xl border-r border-white/10 z-10">
             {renderSidebarContent()}
           </aside>
         </div>
@@ -156,21 +156,21 @@ export const CitizenLayout: React.FC<CitizenLayoutProps> = ({
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col lg:pl-64 min-w-0">
-        <header className="sticky top-0 z-20 h-16 bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-20 h-16 bg-[#05091B]/88 backdrop-blur-md border-b border-white/10 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-2 -ml-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0"
+              className="lg:hidden p-2 -ml-2 rounded-lg text-[#AAB5C8] hover:text-[#F8FAFC] hover:bg-white/5 cursor-pointer shrink-0"
             >
               <Menu size={20} />
             </button>
             <div className="min-w-0">
-              <p className="text-xs text-slate-500 truncate">
+              <p className="text-xs text-[#AAB5C8] truncate">
                 {breadcrumb || `Citizen Portal / ${title}`}
               </p>
-              <h1 className="font-display text-base sm:text-lg font-bold text-slate-900 truncate leading-tight">
+              <h1 className="font-display text-base sm:text-lg font-bold text-[#F8FAFC] truncate leading-tight">
                 {title}
               </h1>
             </div>

@@ -71,7 +71,7 @@ export const CitizenDashboard: React.FC = () => {
       actions={
         <Link
           to="/report-issue"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-brand text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0"
         >
           <PlusSquare size={15} />
           <span>Report Issue</span>
@@ -88,31 +88,31 @@ export const CitizenDashboard: React.FC = () => {
             : stats.map((item) => (
                 <div
                   key={item.label}
-                  className="bg-white rounded-xl border border-slate-200 p-5 space-y-1.5"
+                  className="surface-card surface-card-hover rounded-xl p-5 space-y-1.5"
                 >
-                  <p className="text-xs font-medium text-slate-500">{item.label}</p>
-                  <p className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums">
+                  <p className="text-xs font-medium text-[#AAB5C8]">{item.label}</p>
+                  <p className="font-display text-2xl sm:text-3xl font-bold text-[#F8FAFC] tabular-nums">
                     {item.value}
                   </p>
-                  <p className="text-xs text-slate-400">{item.hint}</p>
+                  <p className="text-xs text-[#AAB5C8]/75">{item.hint}</p>
                 </div>
               ))}
         </div>
 
         {/* Recent Reports Table */}
-        <section className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+        <section className="surface-card rounded-xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-4">
             <div>
-              <h2 className="font-display text-base font-semibold text-slate-900">
+              <h2 className="font-display text-base font-semibold text-[#F8FAFC]">
                 Recent Reports
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#AAB5C8]">
                 Latest infrastructure issues submitted from your account
               </p>
             </div>
             <Link
               to="/citizen/my-reports"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-800 whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#8DBDFF] hover:text-[#67E8D6] transition-colors whitespace-nowrap"
             >
               <span>View all</span>
               <ArrowRight size={13} />
@@ -128,7 +128,7 @@ export const CitizenDashboard: React.FC = () => {
                 action={
                   <Link
                     to="/report-issue"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-brand text-xs font-semibold"
                   >
                     <PlusSquare size={14} />
                     <span>Report an Issue</span>
@@ -140,7 +140,7 @@ export const CitizenDashboard: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-semibold text-slate-600">
+                  <tr className="border-b border-white/10 bg-[#0B1326] text-xs font-semibold text-[#AAB5C8]">
                     <th className="px-4 py-3">Report</th>
                     <th className="px-4 py-3">Location</th>
                     <th className="px-4 py-3">Priority</th>
@@ -148,23 +148,23 @@ export const CitizenDashboard: React.FC = () => {
                     <th className="px-4 py-3 text-right">Submitted</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
+                <tbody className="divide-y divide-white/5 text-sm">
                   {isLoading
                     ? Array.from({ length: 4 }).map((_, i) => <TableRowSkeleton key={i} cols={5} />)
                     : recentReports.map((issue) => (
-                        <tr key={issue.id} className="hover:bg-slate-50 transition-colors">
+                        <tr key={issue.id} className="hover:bg-white/[0.03] transition-colors">
                           <td className="px-4 py-3.5">
                             <Link
                               to={`/issues/${issue.id}`}
-                              className="font-semibold text-slate-900 hover:text-blue-700 block max-w-xs truncate"
+                              className="font-semibold text-[#F8FAFC] hover:text-[#8DBDFF] transition-colors block max-w-xs truncate"
                             >
                               {getCategoryLabel(issue)}
                             </Link>
-                            <span className="text-xs text-slate-500 font-mono tabular-nums">
+                            <span className="text-xs text-[#AAB5C8] font-mono tabular-nums">
                               {formatShortId(issue.id)}
                             </span>
                           </td>
-                          <td className="px-4 py-3.5 text-xs text-slate-600 max-w-xs truncate">
+                          <td className="px-4 py-3.5 text-xs text-[#AAB5C8] max-w-xs truncate">
                             {issue.address}
                           </td>
                           <td className="px-4 py-3.5">
@@ -173,7 +173,7 @@ export const CitizenDashboard: React.FC = () => {
                           <td className="px-4 py-3.5">
                             <StatusBadge status={issue.status} size="sm" />
                           </td>
-                          <td className="px-4 py-3.5 text-right text-xs text-slate-500 font-mono tabular-nums whitespace-nowrap">
+                          <td className="px-4 py-3.5 text-right text-xs text-[#AAB5C8] font-mono tabular-nums whitespace-nowrap">
                             {formatDate(issue.createdAt)}
                           </td>
                         </tr>
@@ -186,12 +186,12 @@ export const CitizenDashboard: React.FC = () => {
 
         {/* Map of Reported Locations */}
         {recentReports.length > 0 && (
-          <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+          <section className="surface-card rounded-xl p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-base font-semibold text-slate-900">
+              <h2 className="font-display text-base font-semibold text-[#F8FAFC]">
                 Reported Locations Map
               </h2>
-              <span className="text-xs text-slate-500 font-mono tabular-nums">
+              <span className="text-xs text-[#AAB5C8] font-mono tabular-nums">
                 {recentReports.length} shown
               </span>
             </div>

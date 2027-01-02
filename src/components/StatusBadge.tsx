@@ -20,43 +20,43 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = "md" })
       case "SUBMITTED":
         return {
           label: "Submitted",
-          style: "bg-amber-50 text-amber-800 border-amber-200",
+          style: "bg-[#579BFF]/15 text-[#8DBDFF] border-[#579BFF]/35",
           icon: Clock,
         };
       case "UNDER_REVIEW":
         return {
           label: "Under Review",
-          style: "bg-violet-50 text-violet-800 border-violet-200",
+          style: "bg-[#6655F5]/18 text-[#B8B0FF] border-[#6655F5]/40",
           icon: Search,
         };
       case "ASSIGNED":
         return {
           label: "Assigned",
-          style: "bg-blue-50 text-blue-800 border-blue-200",
+          style: "bg-[#18C9B0]/15 text-[#67E8D6] border-[#18C9B0]/35",
           icon: UserCheck,
         };
       case "IN_PROGRESS":
         return {
           label: "In Progress",
-          style: "bg-indigo-50 text-indigo-800 border-indigo-200",
+          style: "bg-[#F97316]/15 text-[#FDBA74] border-[#F97316]/35",
           icon: Wrench,
         };
       case "RESOLVED":
         return {
           label: "Resolved",
-          style: "bg-emerald-50 text-emerald-800 border-emerald-200",
+          style: "bg-[#22C55E]/15 text-[#86EFAC] border-[#22C55E]/35",
           icon: CheckCircle2,
         };
       case "REJECTED":
         return {
           label: "Rejected",
-          style: "bg-rose-50 text-rose-800 border-rose-200",
+          style: "bg-[#EF4444]/15 text-[#FCA5A5] border-[#EF4444]/35",
           icon: XCircle,
         };
       default:
         return {
           label: st,
-          style: "bg-slate-100 text-slate-700 border-slate-200",
+          style: "bg-white/10 text-[#AAB5C8] border-white/15",
           icon: Clock,
         };
     }

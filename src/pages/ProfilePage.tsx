@@ -94,19 +94,19 @@ export const ProfilePage: React.FC = () => {
 
   const content = (
     <div className="max-w-3xl space-y-6">
-      <section className="bg-white rounded-xl border border-slate-200 p-6 space-y-5">
-        <div className="border-b border-slate-100 pb-4">
-          <h2 className="font-display text-base font-semibold text-slate-900">
+      <section className="surface-card rounded-xl p-6 space-y-5">
+        <div className="border-b border-white/10 pb-4">
+          <h2 className="font-display text-base font-semibold text-[#F8FAFC]">
             Account details
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[#AAB5C8] mt-0.5">
             Role: {user?.role} · Member since {formatDate(user?.createdAt)}
           </p>
         </div>
 
         {saveError && <ErrorBanner message={saveError} />}
         {saveMessage && (
-          <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-800">
+          <div className="flex items-center gap-2 rounded-lg border border-[#22C55E]/35 bg-[#22C55E]/12 px-3.5 py-2.5 text-xs text-[#86EFAC]">
             <CheckCircle2 size={15} />
             <span>{saveMessage}</span>
           </div>
@@ -115,7 +115,7 @@ export const ProfilePage: React.FC = () => {
         <form onSubmit={handleSaveProfile} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label htmlFor="profile-name" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="profile-name" className="block text-xs font-semibold text-[#AAB5C8]">
                 Full Name
               </label>
               <input
@@ -124,12 +124,12 @@ export const ProfilePage: React.FC = () => {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3.5 py-2.5 text-sm input-midnight rounded-lg"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="profile-phone" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="profile-phone" className="block text-xs font-semibold text-[#AAB5C8]">
                 Phone Number
               </label>
               <input
@@ -137,13 +137,13 @@ export const ProfilePage: React.FC = () => {
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3.5 py-2.5 text-sm input-midnight rounded-lg"
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="profile-email" className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="profile-email" className="block text-xs font-semibold text-[#AAB5C8]">
               Email Address
             </label>
             <input
@@ -152,7 +152,7 @@ export const ProfilePage: React.FC = () => {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full px-3.5 py-2.5 text-sm input-midnight rounded-lg"
             />
           </div>
 
@@ -160,7 +160,7 @@ export const ProfilePage: React.FC = () => {
             <button
               type="submit"
               disabled={isSaving}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-brand text-xs font-semibold disabled:opacity-60 cursor-pointer"
             >
               {isSaving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
               <span>Save Changes</span>
@@ -169,17 +169,17 @@ export const ProfilePage: React.FC = () => {
         </form>
       </section>
 
-      <section className="bg-white rounded-xl border border-slate-200 p-6 space-y-5">
-        <div className="border-b border-slate-100 pb-4">
-          <h2 className="font-display text-base font-semibold text-slate-900">Change password</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+      <section className="surface-card rounded-xl p-6 space-y-5">
+        <div className="border-b border-white/10 pb-4">
+          <h2 className="font-display text-base font-semibold text-[#F8FAFC]">Change password</h2>
+          <p className="text-xs text-[#AAB5C8] mt-0.5">
             Use a strong password of at least 8 characters.
           </p>
         </div>
 
         {passwordError && <ErrorBanner message={passwordError} />}
         {passwordMessage && (
-          <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-800">
+          <div className="flex items-center gap-2 rounded-lg border border-[#22C55E]/35 bg-[#22C55E]/12 px-3.5 py-2.5 text-xs text-[#86EFAC]">
             <CheckCircle2 size={15} />
             <span>{passwordMessage}</span>
           </div>
@@ -187,7 +187,7 @@ export const ProfilePage: React.FC = () => {
 
         <form onSubmit={handleChangePassword} className="space-y-4">
           <div className="space-y-1.5">
-            <label htmlFor="current-password" className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="current-password" className="block text-xs font-semibold text-[#AAB5C8]">
               Current Password
             </label>
             <input
@@ -197,13 +197,13 @@ export const ProfilePage: React.FC = () => {
               autoComplete="current-password"
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full px-3.5 py-2.5 text-sm input-midnight rounded-lg"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label htmlFor="new-password" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="new-password" className="block text-xs font-semibold text-[#AAB5C8]">
                 New Password
               </label>
               <input
@@ -214,14 +214,14 @@ export const ProfilePage: React.FC = () => {
                 autoComplete="new-password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3.5 py-2.5 text-sm input-midnight rounded-lg"
               />
             </div>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="confirm-new-password"
-                className="block text-xs font-semibold text-slate-700"
+                className="block text-xs font-semibold text-[#AAB5C8]"
               >
                 Confirm New Password
               </label>
@@ -233,7 +233,7 @@ export const ProfilePage: React.FC = () => {
                 autoComplete="new-password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3.5 py-2.5 text-sm input-midnight rounded-lg"
               />
             </div>
           </div>
@@ -242,7 +242,7 @@ export const ProfilePage: React.FC = () => {
             <button
               type="submit"
               disabled={isUpdatingPassword}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#162340] border border-white/15 hover:bg-[#1e2f54] text-[#F8FAFC] text-xs font-semibold disabled:opacity-60 cursor-pointer transition-colors"
             >
               {isUpdatingPassword ? (
                 <Loader2 size={14} className="animate-spin" />

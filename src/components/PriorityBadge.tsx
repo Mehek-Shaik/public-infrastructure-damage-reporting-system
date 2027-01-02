@@ -13,31 +13,31 @@ export const PriorityBadge: React.FC<PriorityBadgeProps> = ({ priority, size = "
       case "LOW":
         return {
           label: "Low",
-          style: "bg-slate-100 text-slate-700 border-slate-200",
+          style: "bg-white/10 text-[#AAB5C8] border-white/15",
           icon: ArrowDown,
         };
       case "MEDIUM":
         return {
           label: "Medium",
-          style: "bg-sky-50 text-sky-800 border-sky-200",
+          style: "bg-[#579BFF]/15 text-[#8DBDFF] border-[#579BFF]/35",
           icon: AlertCircle,
         };
       case "HIGH":
         return {
           label: "High",
-          style: "bg-amber-50 text-amber-800 border-amber-200",
+          style: "bg-[#F97316]/15 text-[#FDBA74] border-[#F97316]/35",
           icon: AlertTriangle,
         };
       case "CRITICAL":
         return {
           label: "Critical",
-          style: "bg-rose-50 text-rose-800 border-rose-200",
+          style: "bg-[#EF4444]/15 text-[#FCA5A5] border-[#EF4444]/35",
           icon: Flame,
         };
       default:
         return {
           label: p,
-          style: "bg-slate-100 text-slate-700 border-slate-200",
+          style: "bg-white/10 text-[#AAB5C8] border-white/15",
           icon: AlertCircle,
         };
     }

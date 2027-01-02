@@ -90,7 +90,7 @@ export const MyReportsPage: React.FC = () => {
       actions={
         <Link
           to="/report-issue"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-brand text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0"
         >
           <PlusSquare size={15} />
           <span>Report Issue</span>
@@ -101,16 +101,16 @@ export const MyReportsPage: React.FC = () => {
         {error && <ErrorBanner message={error} onRetry={() => loadReports(page)} />}
 
         {/* Filter Bar */}
-        <div className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col md:flex-row gap-3 md:items-center justify-between">
+        <div className="surface-card rounded-xl p-4 flex flex-col md:flex-row gap-3 md:items-center justify-between">
           <div className="relative flex-1 max-w-md">
-            <Search size={15} className="absolute left-3.5 top-2.5 text-slate-400" />
+            <Search size={15} className="absolute left-3.5 top-2.5 text-[#AAB5C8]" />
             <input
               type="text"
               aria-label="Search my reports"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by category, description, or address..."
-              className="w-full pl-9 pr-3.5 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full pl-9 pr-3.5 py-2 text-sm input-midnight rounded-lg"
             />
           </div>
 
@@ -119,7 +119,7 @@ export const MyReportsPage: React.FC = () => {
               aria-label="Filter by category"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="px-3 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="px-3 py-2 text-xs font-medium input-midnight rounded-lg"
             >
               <option value="ALL">All Categories</option>
               {ISSUE_CATEGORIES.map((c) => (
@@ -133,7 +133,7 @@ export const MyReportsPage: React.FC = () => {
               aria-label="Filter by status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="px-3 py-2 text-xs font-medium input-midnight rounded-lg"
             >
               <option value="ALL">All Statuses</option>
               <option value="SUBMITTED">Submitted</option>
@@ -147,7 +147,7 @@ export const MyReportsPage: React.FC = () => {
         </div>
 
         {/* Reports Table */}
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div className="surface-card rounded-xl overflow-hidden">
           {!isLoading && issues.length === 0 && !error ? (
             <div className="p-6">
               <EmptyState
@@ -161,7 +161,7 @@ export const MyReportsPage: React.FC = () => {
                 action={
                   <Link
                     to="/report-issue"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-brand text-xs font-semibold"
                   >
                     <PlusSquare size={14} />
                     <span>Submit First Report</span>
@@ -174,7 +174,7 @@ export const MyReportsPage: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50/70 text-xs font-semibold text-slate-600">
+                    <tr className="border-b border-white/10 bg-[#0B1326] text-xs font-semibold text-[#AAB5C8]">
                       <th className="px-4 py-3">Report</th>
                       <th className="px-4 py-3">Location</th>
                       <th className="px-4 py-3">Priority</th>
@@ -183,25 +183,25 @@ export const MyReportsPage: React.FC = () => {
                       <th className="px-4 py-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-sm">
+                  <tbody className="divide-y divide-white/5 text-sm">
                     {isLoading
                       ? Array.from({ length: 6 }).map((_, i) => (
                           <TableRowSkeleton key={i} cols={6} />
                         ))
                       : issues.map((issue) => (
-                          <tr key={issue.id} className="hover:bg-slate-50 transition-colors">
+                          <tr key={issue.id} className="hover:bg-white/[0.03] transition-colors">
                             <td className="px-4 py-3.5">
                               <Link
                                 to={`/issues/${issue.id}`}
-                                className="font-semibold text-slate-900 hover:text-blue-700 block max-w-[240px] truncate"
+                                className="font-semibold text-[#F8FAFC] hover:text-[#8DBDFF] transition-colors block max-w-[240px] truncate"
                               >
                                 {getCategoryLabel(issue)}
                               </Link>
-                              <p className="text-xs text-slate-500 font-mono tabular-nums">
+                              <p className="text-xs text-[#AAB5C8] font-mono tabular-nums">
                                 {formatShortId(issue.id)}
                               </p>
                             </td>
-                            <td className="px-4 py-3.5 text-xs text-slate-600 max-w-[220px] truncate">
+                            <td className="px-4 py-3.5 text-xs text-[#AAB5C8] max-w-[220px] truncate">
                               {issue.address}
                             </td>
                             <td className="px-4 py-3.5">
@@ -210,14 +210,14 @@ export const MyReportsPage: React.FC = () => {
                             <td className="px-4 py-3.5">
                               <StatusBadge status={issue.status} size="sm" />
                             </td>
-                            <td className="px-4 py-3.5 text-xs text-slate-500 font-mono tabular-nums whitespace-nowrap">
+                            <td className="px-4 py-3.5 text-xs text-[#AAB5C8] font-mono tabular-nums whitespace-nowrap">
                               {formatDate(issue.createdAt)}
                             </td>
                             <td className="px-4 py-3.5 text-right whitespace-nowrap">
                               <div className="inline-flex items-center gap-2">
                                 <Link
                                   to={`/issues/${issue.id}`}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-white/10 bg-[#0B1326] text-xs font-medium text-[#F8FAFC] hover:bg-[#162340] transition-colors"
                                 >
                                   <span>View</span>
                                   <ArrowRight size={12} />
@@ -227,7 +227,7 @@ export const MyReportsPage: React.FC = () => {
                                     type="button"
                                     onClick={() => setDeleteTarget(issue)}
                                     aria-label={`Withdraw report ${formatShortId(issue.id)}`}
-                                    className="p-1.5 rounded-md border border-slate-200 text-slate-500 hover:text-rose-700 hover:border-rose-200 hover:bg-rose-50 cursor-pointer"
+                                    className="p-1.5 rounded-md border border-white/10 text-[#AAB5C8] hover:text-[#FCA5A5] hover:border-[#EF4444]/35 hover:bg-[#EF4444]/15 transition-colors cursor-pointer"
                                   >
                                     <Trash2 size={14} />
                                   </button>
@@ -242,7 +242,7 @@ export const MyReportsPage: React.FC = () => {
 
               {/* Pagination */}
               {meta.totalPages > 1 && (
-                <div className="px-4 py-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+                <div className="px-4 py-3 border-t border-white/10 bg-[#0B1326] flex items-center justify-between text-xs text-[#AAB5C8]">
                   <span className="font-mono tabular-nums">
                     Page {meta.page} of {meta.totalPages} · {meta.total} total
                   </span>
@@ -251,7 +251,7 @@ export const MyReportsPage: React.FC = () => {
                       type="button"
                       disabled={meta.page <= 1}
                       onClick={() => setPage((p) => Math.max(1, p - 1))}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-slate-200 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-white/10 bg-[#101A30] text-[#F8FAFC] hover:bg-[#162340] disabled:opacity-40 cursor-pointer transition-colors"
                     >
                       <ChevronLeft size={14} />
                       <span>Previous</span>
@@ -260,7 +260,7 @@ export const MyReportsPage: React.FC = () => {
                       type="button"
                       disabled={meta.page >= meta.totalPages}
                       onClick={() => setPage((p) => p + 1)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-slate-200 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-white/10 bg-[#101A30] text-[#F8FAFC] hover:bg-[#162340] disabled:opacity-40 cursor-pointer transition-colors"
                     >
                       <span>Next</span>
                       <ChevronRight size={14} />
@@ -282,15 +282,15 @@ export const MyReportsPage: React.FC = () => {
           subtitle={`${getCategoryLabel(deleteTarget)} · ${formatShortId(deleteTarget.id)}`}
         >
           <div className="space-y-4">
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-[#AAB5C8]">
               This will permanently remove your submitted report and its history. This action can
               only be performed before review begins.
             </p>
-            <div className="flex justify-end gap-2">
+            <div className="flex justify-end gap-2 pt-3 border-t border-white/10">
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                className="px-4 py-2 rounded-lg border border-white/10 bg-white/5 text-xs font-semibold text-[#F8FAFC] hover:bg-white/10 cursor-pointer"
               >
                 Cancel
               </button>
@@ -298,7 +298,7 @@ export const MyReportsPage: React.FC = () => {
                 type="button"
                 disabled={isDeleting}
                 onClick={handleConfirmDelete}
-                className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold disabled:opacity-60 cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-[#EF4444] hover:bg-red-500 text-white text-xs font-semibold disabled:opacity-60 cursor-pointer"
               >
                 {isDeleting ? "Withdrawing..." : "Withdraw Report"}
               </button>

@@ -60,41 +60,41 @@ export const AuditLogsPage: React.FC = () => {
   const getActionBadge = (action: string) => {
     if (action.includes("STATUS")) {
       return (
-        <span className="bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">
+        <span className="bg-[#579BFF]/15 text-[#8DBDFF] border border-[#579BFF]/35 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">
           Status Change
         </span>
       );
     }
     if (action.includes("ASSIGN")) {
       return (
-        <span className="bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">
+        <span className="bg-[#18C9B0]/15 text-[#67E8D6] border border-[#18C9B0]/35 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">
           Assignment
         </span>
       );
     }
     if (action.includes("PRIORITY")) {
       return (
-        <span className="bg-orange-50 text-orange-700 border border-orange-200 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">
+        <span className="bg-[#F97316]/15 text-[#FDBA74] border border-[#F97316]/35 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">
           Priority Change
         </span>
       );
     }
     if (action.includes("CATEGORY")) {
       return (
-        <span className="bg-indigo-50 text-indigo-700 border border-indigo-200 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">
+        <span className="bg-[#6655F5]/15 text-[#C4BDFF] border border-[#6655F5]/35 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">
           Category Mgmt
         </span>
       );
     }
     if (action.includes("AUTHORITY") || action.includes("USER")) {
       return (
-        <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">
+        <span className="bg-[#22C55E]/15 text-[#86EFAC] border border-[#22C55E]/35 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">
           Account Mgmt
         </span>
       );
     }
     return (
-      <span className="bg-slate-100 text-slate-700 border border-slate-200 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">
+      <span className="bg-white/10 text-[#F8FAFC] border border-white/15 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">
         {action.replace(/_/g, " ")}
       </span>
     );
@@ -124,7 +124,7 @@ export const AuditLogsPage: React.FC = () => {
         <button
           type="button"
           onClick={loadLogs}
-          className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-[#F8FAFC] text-xs font-semibold cursor-pointer transition-colors"
         >
           <RotateCcw size={13} />
           <span>Refresh</span>
@@ -133,22 +133,22 @@ export const AuditLogsPage: React.FC = () => {
     >
       <div className="space-y-5">
         {error && (
-          <div className="flex items-center gap-2 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800">
+          <div className="flex items-center gap-2 p-3.5 rounded-xl bg-[#EF4444]/10 border border-[#EF4444]/30 text-xs text-[#FCA5A5]">
             <AlertCircle size={16} className="shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         {/* Filter Bar */}
-        <div className="bg-white p-4 rounded-xl border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="surface-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
-            <Search size={15} className="absolute left-3 top-2.5 text-slate-400" />
+            <Search size={15} className="absolute left-3 top-2.5 text-[#AAB5C8]/70" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search actor, report ID, or details..."
-              className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="input-midnight w-full pl-9 pr-3 py-2 text-xs rounded-xl"
             />
           </div>
 
@@ -156,7 +156,7 @@ export const AuditLogsPage: React.FC = () => {
             <select
               value={actionFilter}
               onChange={(e) => setActionFilter(e.target.value)}
-              className="text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="input-midnight text-xs rounded-xl px-3 py-2 font-medium"
             >
               <option value="ALL">All Actions ({logs.length})</option>
               <option value="STATUS">Status Changes</option>
@@ -168,21 +168,21 @@ export const AuditLogsPage: React.FC = () => {
             </select>
 
             <div className="flex items-center gap-1.5">
-              <Calendar size={13} className="text-slate-400" />
+              <Calendar size={13} className="text-[#AAB5C8]/70" />
               <input
                 type="date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
                 aria-label="Filter from date"
-                className="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs text-slate-700"
+                className="input-midnight rounded-xl px-2 py-1.5 text-xs"
               />
-              <span className="text-slate-400">–</span>
+              <span className="text-[#AAB5C8]/70">–</span>
               <input
                 type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
                 aria-label="Filter to date"
-                className="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs text-slate-700"
+                className="input-midnight rounded-xl px-2 py-1.5 text-xs"
               />
             </div>
 
@@ -195,7 +195,7 @@ export const AuditLogsPage: React.FC = () => {
                   setDateFrom("");
                   setDateTo("");
                 }}
-                className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium cursor-pointer"
+                className="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/15 hover:bg-white/10 text-[#F8FAFC] font-medium cursor-pointer transition-colors"
               >
                 Reset
               </button>
@@ -204,47 +204,47 @@ export const AuditLogsPage: React.FC = () => {
         </div>
 
         {/* Audit List */}
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div className="surface-card overflow-hidden">
           {isLoading ? (
-            <div className="py-16 text-center text-slate-400 text-xs">Loading audit records...</div>
+            <div className="py-16 text-center text-[#AAB5C8] text-xs">Loading audit records...</div>
           ) : filtered.length === 0 ? (
-            <div className="py-16 text-center text-slate-400 text-xs">
+            <div className="py-16 text-center text-[#AAB5C8] text-xs">
               No audit records found matching your filters.
             </div>
           ) : (
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-white/5">
               {filtered.map((log) => (
-                <div key={log.id} className="p-4 sm:p-5 hover:bg-slate-50/70 transition-colors">
+                <div key={log.id} className="p-4 sm:p-5 hover:bg-white/[0.03] transition-colors">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       {getActionBadge(log.action)}
-                      <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                      <span className="text-xs font-bold text-[#F8FAFC] flex items-center gap-1.5">
                         {log.userRole === "ADMIN" ? (
-                          <Shield size={13} className="text-purple-600" />
+                          <Shield size={13} className="text-[#A59BFF]" />
                         ) : log.userRole === "AUTHORITY" ? (
-                          <HardHat size={13} className="text-blue-600" />
+                          <HardHat size={13} className="text-[#579BFF]" />
                         ) : (
-                          <User size={13} className="text-slate-600" />
+                          <User size={13} className="text-[#18C9B0]" />
                         )}
                         <span>{log.userName}</span>
-                        <span className="text-[11px] font-normal text-slate-500">
+                        <span className="text-[11px] font-normal text-[#AAB5C8]">
                           ({log.userRole})
                         </span>
                       </span>
                     </div>
 
-                    <span className="font-mono text-[11px] text-slate-400 flex items-center gap-1">
+                    <span className="font-mono text-[11px] text-[#AAB5C8]/80 flex items-center gap-1">
                       <Clock size={12} />
                       <span>{formatTimestamp(log.timestamp)}</span>
                     </span>
                   </div>
 
-                  <p className="text-xs text-slate-700 leading-relaxed mb-1.5">{log.details}</p>
+                  <p className="text-xs text-[#AAB5C8] leading-relaxed mb-1.5">{log.details}</p>
 
                   {log.issueId && (
                     <Link
                       to={`/issues/${log.issueId}`}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-700 hover:underline bg-blue-50/70 px-2 py-0.5 rounded"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8DBDFF] hover:text-[#67E8D6] bg-[#579BFF]/15 border border-[#579BFF]/25 px-2 py-0.5 rounded transition-colors"
                     >
                       <span>
                         #{formatShortId(log.issueId)}

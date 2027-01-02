@@ -152,8 +152,8 @@ export const IssueDetailsPage: React.FC = () => {
   const canClaim = Boolean(isAuthority && issue && issue.assignedAuthorityId !== user?.id);
 
   const innerContent = isLoading ? (
-    <div className="py-20 flex items-center justify-center gap-2 text-sm text-slate-500">
-      <Loader2 size={18} className="animate-spin text-blue-700" />
+    <div className="py-20 flex items-center justify-center gap-2 text-sm text-[#AAB5C8]">
+      <Loader2 size={18} className="animate-spin text-[#67E8D6]" />
       <span>Loading report details...</span>
     </div>
   ) : error || !issue ? (
@@ -165,7 +165,7 @@ export const IssueDetailsPage: React.FC = () => {
       />
       <Link
         to={user?.role === "CITIZEN" ? "/citizen/my-reports" : "/"}
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:underline"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#8DBDFF] hover:text-[#67E8D6] transition-colors"
       >
         <ArrowLeft size={15} />
         <span>Return to reports</span>
@@ -179,7 +179,7 @@ export const IssueDetailsPage: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer self-start"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#AAB5C8] hover:text-[#F8FAFC] transition-colors cursor-pointer self-start"
         >
           <ArrowLeft size={15} />
           <span>Back</span>
@@ -192,7 +192,7 @@ export const IssueDetailsPage: React.FC = () => {
                 type="button"
                 onClick={handleClaim}
                 disabled={isClaiming}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg btn-brand text-xs font-semibold cursor-pointer disabled:opacity-60"
               >
                 <UserCheck size={14} />
                 <span>Claim Report</span>
@@ -202,7 +202,7 @@ export const IssueDetailsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleQuickStatus("UNDER_REVIEW", "Initial review started.")}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#6655F5]/40 bg-[#6655F5]/15 hover:bg-[#6655F5]/25 text-[#B8B0FF] text-xs font-semibold cursor-pointer transition-colors"
               >
                 <Clock size={14} />
                 <span>Start Review</span>
@@ -215,7 +215,7 @@ export const IssueDetailsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleQuickStatus("IN_PROGRESS", "Field repair work started.")}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#F97316]/40 bg-[#F97316]/15 hover:bg-[#F97316]/25 text-[#FDBA74] text-xs font-semibold cursor-pointer transition-colors"
                 >
                   <Wrench size={14} />
                   <span>Mark In Progress</span>
@@ -228,7 +228,7 @@ export const IssueDetailsPage: React.FC = () => {
                   setStatusModalInitial("RESOLVED");
                   setStatusModalOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#16A34A] hover:bg-[#22C55E] text-white text-xs font-semibold cursor-pointer transition-colors"
               >
                 <CheckCircle2 size={14} />
                 <span>Resolve</span>
@@ -238,7 +238,7 @@ export const IssueDetailsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setAssignModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg btn-brand text-xs font-semibold cursor-pointer"
               >
                 <UserCheck size={14} />
                 <span>Assign</span>
@@ -248,9 +248,9 @@ export const IssueDetailsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setPriorityModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-white/15 bg-[#101A30] hover:bg-[#162340] text-[#F8FAFC] text-xs font-semibold cursor-pointer transition-colors"
               >
-                <AlertTriangle size={14} />
+                <AlertTriangle size={14} className="text-[#FDBA74]" />
                 <span>Priority</span>
               </button>
             )}
@@ -261,7 +261,7 @@ export const IssueDetailsPage: React.FC = () => {
                   setStatusModalInitial("REJECTED");
                   setStatusModalOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#EF4444]/35 bg-[#EF4444]/10 text-[#FCA5A5] hover:bg-[#EF4444]/20 text-xs font-semibold cursor-pointer transition-colors"
               >
                 <XCircle size={14} />
                 <span>Reject</span>
@@ -273,10 +273,10 @@ export const IssueDetailsPage: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
-          <section className="bg-white rounded-xl border border-slate-200 p-6 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-              <div className="text-xs text-slate-500 flex flex-wrap items-center gap-2">
-                <span className="font-semibold text-slate-900">{getCategoryLabel(issue)}</span>
+          <section className="surface-card rounded-xl p-6 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div className="text-xs text-[#AAB5C8] flex flex-wrap items-center gap-2">
+                <span className="font-semibold text-[#F8FAFC]">{getCategoryLabel(issue)}</span>
                 <span aria-hidden="true">·</span>
                 <span className="font-mono tabular-nums">{formatShortId(issue.id)}</span>
                 <span aria-hidden="true">·</span>
@@ -289,18 +289,18 @@ export const IssueDetailsPage: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <h2 className="font-display text-xl font-bold text-slate-900">
+              <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
                 {issue.title || getCategoryLabel(issue)}
               </h2>
-              <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+              <p className="text-sm text-[#AAB5C8] leading-relaxed whitespace-pre-line">
                 {issue.description}
               </p>
             </div>
 
             {issue.imageUrl && (
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-slate-600">Submitted Photo</p>
-                <div className="rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+                <p className="text-xs font-semibold text-[#AAB5C8]">Submitted Photo</p>
+                <div className="rounded-lg overflow-hidden border border-white/10 bg-[#0B1326]">
                   <SafeImage
                     src={issue.imageUrl}
                     alt={`${getCategoryLabel(issue)} evidence`}
@@ -313,23 +313,23 @@ export const IssueDetailsPage: React.FC = () => {
             )}
 
             {issue.status === "RESOLVED" && (
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-5 space-y-3">
+              <div className="rounded-xl border border-[#22C55E]/35 bg-[#22C55E]/10 p-5 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-emerald-900 font-semibold text-sm">
+                  <div className="flex items-center gap-2 text-[#86EFAC] font-semibold text-sm">
                     <ShieldCheck size={17} />
                     <span>Resolution Details</span>
                   </div>
-                  <span className="text-xs font-mono tabular-nums text-emerald-800">
+                  <span className="text-xs font-mono tabular-nums text-[#86EFAC]/90">
                     {formatDate(issue.resolvedAt || issue.resolutionDate, true)}
                   </span>
                 </div>
                 {(issue.resolutionDescription || issue.resolutionRemarks) && (
-                  <p className="text-sm text-emerald-950 leading-relaxed">
+                  <p className="text-sm text-[#F8FAFC] leading-relaxed">
                     {issue.resolutionDescription || issue.resolutionRemarks}
                   </p>
                 )}
                 {issue.resolutionImageUrl && (
-                  <div className="rounded-lg overflow-hidden border border-emerald-200 bg-white">
+                  <div className="rounded-lg overflow-hidden border border-[#22C55E]/30 bg-[#0B1326]">
                     <SafeImage
                       src={issue.resolutionImageUrl}
                       alt="Resolution proof"
@@ -343,11 +343,11 @@ export const IssueDetailsPage: React.FC = () => {
             )}
 
             <div className="space-y-3 pt-2">
-              <div className="flex items-start gap-2.5 text-xs text-slate-700">
-                <MapPin size={16} className="text-blue-700 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2.5 text-xs text-[#AAB5C8]">
+                <MapPin size={16} className="text-[#67E8D6] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-slate-900">{issue.address}</p>
-                  <p className="font-mono tabular-nums text-slate-500 mt-0.5">
+                  <p className="font-semibold text-[#F8FAFC]">{issue.address}</p>
+                  <p className="font-mono tabular-nums text-[#AAB5C8] mt-0.5">
                     {formatCoord(issue.latitude)}, {formatCoord(issue.longitude)}
                   </p>
                 </div>
@@ -364,32 +364,32 @@ export const IssueDetailsPage: React.FC = () => {
           </section>
 
           {/* Comments */}
-          <section className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
+          <section className="surface-card rounded-xl p-6 space-y-4">
             <div className="flex items-center gap-2">
-              <MessageSquare size={16} className="text-slate-500" />
-              <h3 className="font-display text-sm font-semibold text-slate-900">
+              <MessageSquare size={16} className="text-[#8DBDFF]" />
+              <h3 className="font-display text-sm font-semibold text-[#F8FAFC]">
                 Remarks ({issue.comments?.length || 0})
               </h3>
             </div>
 
             {issue.comments && issue.comments.length > 0 ? (
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-white/5">
                 {issue.comments.map((c) => (
                   <div key={c.id} className="py-3 first:pt-0 last:pb-0 space-y-1">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-slate-900">
-                        {c.user.name} <span className="font-normal text-slate-500">· {c.user.role}</span>
+                      <span className="font-semibold text-[#F8FAFC]">
+                        {c.user.name} <span className="font-normal text-[#AAB5C8]">· {c.user.role}</span>
                       </span>
-                      <span className="font-mono tabular-nums text-slate-400">
+                      <span className="font-mono tabular-nums text-[#AAB5C8]/75">
                         {formatDate(c.createdAt, true)}
                       </span>
                     </div>
-                    <p className="text-sm text-slate-700 whitespace-pre-line">{c.message}</p>
+                    <p className="text-sm text-[#AAB5C8] whitespace-pre-line">{c.message}</p>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-slate-500">No remarks added yet.</p>
+              <p className="text-xs text-[#AAB5C8]">No remarks added yet.</p>
             )}
 
             <form onSubmit={handleAddComment} className="flex gap-2 pt-2">
@@ -398,12 +398,12 @@ export const IssueDetailsPage: React.FC = () => {
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
                 placeholder="Add a note or question..."
-                className="flex-1 px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="flex-1 px-3.5 py-2 text-sm input-midnight rounded-lg"
               />
               <button
                 type="submit"
                 disabled={isSubmittingComment || !commentText.trim()}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg btn-brand text-xs font-semibold disabled:opacity-50 cursor-pointer"
               >
                 <Send size={13} />
                 <span>Post</span>
@@ -414,21 +414,21 @@ export const IssueDetailsPage: React.FC = () => {
 
         {/* Right Sidebar: Status History & Assignment */}
         <div className="space-y-6">
-          <section className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
-            <h3 className="font-display text-sm font-semibold text-slate-900 border-b border-slate-100 pb-3">
+          <section className="surface-card rounded-xl p-6 space-y-4">
+            <h3 className="font-display text-sm font-semibold text-[#F8FAFC] border-b border-white/10 pb-3">
               Status History
             </h3>
             <StatusTimeline history={issue.statusHistory || []} />
           </section>
 
-          <section className="bg-white rounded-xl border border-slate-200 p-6 space-y-2.5 text-xs">
-            <h3 className="font-display text-sm font-semibold text-slate-900">
+          <section className="surface-card rounded-xl p-6 space-y-2.5 text-xs">
+            <h3 className="font-display text-sm font-semibold text-[#F8FAFC]">
               Assigned Department
             </h3>
             {issue.assignedAuthority ? (
-              <div className="space-y-1 text-slate-600">
-                <p className="font-semibold text-slate-900 flex items-center gap-1.5">
-                  <HardHat size={14} className="text-blue-700" />
+              <div className="space-y-1 text-[#AAB5C8]">
+                <p className="font-semibold text-[#F8FAFC] flex items-center gap-1.5">
+                  <HardHat size={14} className="text-[#67E8D6]" />
                   <span>{issue.assignedAuthority.name}</span>
                 </p>
                 {issue.assignedAuthority.department && (
@@ -437,26 +437,26 @@ export const IssueDetailsPage: React.FC = () => {
                 {issue.assignedAuthority.email && <p>{issue.assignedAuthority.email}</p>}
               </div>
             ) : (
-              <p className="text-slate-500">Pending municipal triage and assignment.</p>
+              <p className="text-[#AAB5C8]">Pending municipal triage and assignment.</p>
             )}
           </section>
 
           {issue.status === "RESOLVED" && user?.role === "CITIZEN" && (
-            <section className="bg-white rounded-xl border border-slate-200 p-6 space-y-3">
-              <h3 className="font-display text-sm font-semibold text-slate-900">
+            <section className="surface-card rounded-xl p-6 space-y-3">
+              <h3 className="font-display text-sm font-semibold text-[#F8FAFC]">
                 Resolution Feedback
               </h3>
               {feedbackList.length > 0 ? (
                 <div className="space-y-2 text-xs">
                   {feedbackList.map((fb) => (
-                    <div key={fb.id} className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 space-y-1">
-                      <div className="flex items-center gap-1 text-amber-500">
+                    <div key={fb.id} className="p-3 rounded-lg bg-[#22C55E]/10 border border-[#22C55E]/30 space-y-1">
+                      <div className="flex items-center gap-1 text-amber-400">
                         {Array.from({ length: fb.rating }).map((_, idx) => (
                           <Star key={idx} size={13} fill="currentColor" />
                         ))}
-                        <span className="ml-1 font-semibold text-emerald-900">{fb.rating}/5</span>
+                        <span className="ml-1 font-semibold text-[#86EFAC]">{fb.rating}/5</span>
                       </div>
-                      {fb.comment && <p className="text-slate-700">{fb.comment}</p>}
+                      {fb.comment && <p className="text-[#F8FAFC]">{fb.comment}</p>}
                     </div>
                   ))}
                 </div>
@@ -468,13 +468,13 @@ export const IssueDetailsPage: React.FC = () => {
                         key={star}
                         type="button"
                         onClick={() => setFbRating(star)}
-                        className="p-1 text-amber-500 cursor-pointer"
+                        className="p-1 text-amber-400 cursor-pointer"
                         aria-label={`Rate ${star} out of 5`}
                       >
                         <Star size={18} fill={star <= fbRating ? "currentColor" : "none"} />
                       </button>
                     ))}
-                    <span className="ml-1.5 text-xs font-semibold text-slate-600">
+                    <span className="ml-1.5 text-xs font-semibold text-[#AAB5C8]">
                       {fbRating}/5
                     </span>
                   </div>
@@ -483,12 +483,12 @@ export const IssueDetailsPage: React.FC = () => {
                     value={fbComment}
                     onChange={(e) => setFbComment(e.target.value)}
                     placeholder="Share how satisfied you are with the repair..."
-                    className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3 py-2 text-xs input-midnight rounded-lg"
                   />
                   <button
                     type="submit"
                     disabled={fbSubmitting}
-                    className="w-full py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                    className="w-full py-2 rounded-lg bg-[#16A34A] hover:bg-[#22C55E] text-white text-xs font-semibold disabled:opacity-50 cursor-pointer transition-colors"
                   >
                     {fbSubmitting ? "Submitting..." : "Submit Feedback"}
                   </button>

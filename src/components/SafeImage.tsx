@@ -27,7 +27,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
       <div
         role="img"
         aria-label={alt || fallbackLabel}
-        className={`flex flex-col items-center justify-center gap-1 bg-slate-100 text-slate-400 ${fallbackClassName || className}`}
+        className={`flex flex-col items-center justify-center gap-1 bg-[#0B1326] text-[#AAB5C8] border border-white/5 ${fallbackClassName || className}`}
       >
         <ImageOff size={18} aria-hidden="true" />
         {fallbackLabel && <span className="text-[11px] font-medium px-2 text-center">{fallbackLabel}</span>}

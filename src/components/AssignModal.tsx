@@ -84,19 +84,19 @@ export const AssignModal: React.FC<AssignModalProps> = ({
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
-          <div className="flex items-center gap-2 p-3 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg">
+          <div className="flex items-center gap-2 p-3 text-xs text-[#FCA5A5] bg-[#EF4444]/12 border border-[#EF4444]/35 rounded-lg">
             <AlertCircle size={15} className="shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-semibold text-[#AAB5C8] uppercase tracking-wider mb-1.5">
             Select Municipal Authority Officer *
           </label>
           {isLoading ? (
-            <div className="py-2 text-xs text-slate-400 flex items-center gap-2">
-              <Loader2 size={14} className="animate-spin" /> Loading officers...
+            <div className="py-2 text-xs text-[#AAB5C8] flex items-center gap-2">
+              <Loader2 size={14} className="animate-spin text-[#8DBDFF]" /> Loading officers...
             </div>
           ) : (
             <select
@@ -104,7 +104,7 @@ export const AssignModal: React.FC<AssignModalProps> = ({
               value={selectedAuthorityId}
               onChange={(e) => setSelectedAuthorityId(e.target.value)}
               required
-              className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full text-xs input-midnight rounded-xl px-3 py-2.5"
             >
               <option value="" disabled>
                 -- Choose an assigned officer --
@@ -121,7 +121,7 @@ export const AssignModal: React.FC<AssignModalProps> = ({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-semibold text-[#AAB5C8] uppercase tracking-wider mb-1.5">
             Assignment Remarks / Instructions
           </label>
           <textarea
@@ -130,16 +130,16 @@ export const AssignModal: React.FC<AssignModalProps> = ({
             value={remarks}
             onChange={(e) => setRemarks(e.target.value)}
             placeholder="e.g. Dispatched to road maintenance division for asphalt patch crew..."
-            className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full text-xs input-midnight rounded-xl p-3"
           />
         </div>
 
-        <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+        <div className="flex items-center justify-end gap-2 pt-3 border-t border-white/10">
           <button
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold text-[#AAB5C8] hover:text-[#F8FAFC] hover:bg-white/10 rounded-xl transition-colors cursor-pointer"
           >
             Cancel
           </button>
@@ -147,7 +147,7 @@ export const AssignModal: React.FC<AssignModalProps> = ({
             type="submit"
             id="btn-confirm-assign"
             disabled={isSubmitting || isLoading}
-            className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl btn-brand cursor-pointer disabled:opacity-50"
           >
             {isSubmitting ? (
               <Loader2 size={14} className="animate-spin" />

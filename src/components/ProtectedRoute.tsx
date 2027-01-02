@@ -14,8 +14,8 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, allowe
 
   if (isLoading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="text-sm text-slate-500">Verifying session...</div>
+      <div className="min-h-[60vh] flex items-center justify-center bg-[#05091B]">
+        <div className="text-sm text-[#AAB5C8]">Verifying session...</div>
       </div>
     );
   }

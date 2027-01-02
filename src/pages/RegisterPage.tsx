@@ -94,175 +94,181 @@ export const RegisterPage: React.FC = () => {
 
   return (
     <PublicLayout>
-      <div className="max-w-md mx-auto px-4 py-12 sm:py-16">
-        <div className="bg-white rounded-xl border border-slate-200 p-7 sm:p-8 space-y-6">
-          <div className="space-y-1.5">
-            <h1 className="font-display text-2xl font-bold text-slate-900 tracking-tight">
-              Create citizen account
-            </h1>
-            <p className="text-sm text-slate-600">
-              Register to submit infrastructure damage reports and track repair status updates.
-            </p>
-          </div>
-
-          {error && (
-            <div
-              role="alert"
-              className="flex items-start gap-2.5 p-3.5 text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-lg"
-            >
-              <AlertCircle size={16} className="shrink-0 mt-0.5 text-rose-600" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          <button
-            type="button"
-            onClick={handleGoogleSignIn}
-            disabled={isGoogleLoading || isLoading}
-            className="w-full inline-flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
-          >
-            {isGoogleLoading ? <Loader2 size={16} className="animate-spin" /> : <GoogleIcon />}
-            <span>Continue with Google</span>
-          </button>
-
-          <div className="relative flex items-center justify-center">
-            <span className="border-t border-slate-200 w-full" />
-            <span className="bg-white px-3 text-[11px] font-medium text-slate-400 uppercase tracking-wider shrink-0">
-              Or email
-            </span>
-            <span className="border-t border-slate-200 w-full" />
-          </div>
-
-          <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-[320px] w-[480px] rounded-full bg-[#579BFF]/14 blur-[120px]"
+        />
+        <div className="relative max-w-md mx-auto px-4 py-12 sm:py-16">
+          <div className="surface-card p-7 sm:p-8 space-y-6 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)]">
             <div className="space-y-1.5">
-              <label htmlFor="register-name" className="block text-xs font-semibold text-slate-700">
-                Full Name
-              </label>
-              <div className="relative">
-                <User size={16} className="absolute left-3.5 top-3 text-slate-400" />
-                <input
-                  id="register-name"
-                  type="text"
-                  required
-                  autoComplete="name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Your full name"
-                  className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
-                />
-              </div>
+              <h1 className="font-display text-2xl font-bold text-[#F8FAFC] tracking-tight">
+                Create citizen account
+              </h1>
+              <p className="text-sm text-[#AAB5C8]">
+                Register to submit infrastructure damage reports and track repair status updates.
+              </p>
             </div>
 
-            <div className="space-y-1.5">
-              <label htmlFor="register-email" className="block text-xs font-semibold text-slate-700">
-                Email Address
-              </label>
-              <div className="relative">
-                <Mail size={16} className="absolute left-3.5 top-3 text-slate-400" />
-                <input
-                  id="register-email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor="register-phone" className="block text-xs font-semibold text-slate-700">
-                Phone Number
-              </label>
-              <div className="relative">
-                <Phone size={16} className="absolute left-3.5 top-3 text-slate-400" />
-                <input
-                  id="register-phone"
-                  type="tel"
-                  required
-                  autoComplete="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+1 555 010 2030"
-                  className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label
-                htmlFor="register-password"
-                className="block text-xs font-semibold text-slate-700"
+            {error && (
+              <div
+                role="alert"
+                className="flex items-start gap-2.5 p-3.5 text-xs text-rose-200 bg-rose-500/12 border border-rose-500/30 rounded-xl"
               >
-                Password
-              </label>
-              <div className="relative">
-                <Lock size={16} className="absolute left-3.5 top-3 text-slate-400" />
-                <input
-                  id="register-password"
-                  type="password"
-                  required
-                  autoComplete="new-password"
-                  minLength={8}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Minimum 8 characters"
-                  className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
-                />
+                <AlertCircle size={16} className="shrink-0 mt-0.5 text-rose-400" />
+                <span>{error}</span>
               </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label
-                htmlFor="register-confirm-password"
-                className="block text-xs font-semibold text-slate-700"
-              >
-                Confirm Password
-              </label>
-              <div className="relative">
-                <Lock size={16} className="absolute left-3.5 top-3 text-slate-400" />
-                <input
-                  id="register-confirm-password"
-                  type="password"
-                  required
-                  autoComplete="new-password"
-                  minLength={8}
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Re-enter your password"
-                  className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
-                />
-              </div>
-            </div>
+            )}
 
             <button
-              type="submit"
-              id="btn-submit-register"
-              disabled={isLoading || isGoogleLoading}
-              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
+              type="button"
+              onClick={handleGoogleSignIn}
+              disabled={isGoogleLoading || isLoading}
+              className="w-full inline-flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl border border-white/15 bg-[#0B1326] hover:bg-[#162340] hover:border-[#579BFF]/40 text-[#F8FAFC] text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
             >
-              {isLoading ? (
-                <>
-                  <Loader2 size={16} className="animate-spin" />
-                  <span>Creating account...</span>
-                </>
-              ) : (
-                <>
-                  <span>Create Account</span>
-                  <ArrowRight size={15} />
-                </>
-              )}
+              {isGoogleLoading ? <Loader2 size={16} className="animate-spin" /> : <GoogleIcon />}
+              <span>Continue with Google</span>
             </button>
-          </form>
 
-          <p className="pt-4 border-t border-slate-100 text-center text-xs text-slate-600">
-            Already have an account?{" "}
-            <Link to="/login" className="font-semibold text-blue-700 hover:underline">
-              Sign in
-            </Link>
-          </p>
+            <div className="relative flex items-center justify-center">
+              <span className="border-t border-white/10 w-full" />
+              <span className="bg-[#101A30] px-3 text-[11px] font-medium text-[#AAB5C8] uppercase tracking-wider shrink-0">
+                Or email
+              </span>
+              <span className="border-t border-white/10 w-full" />
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-1.5">
+                <label htmlFor="register-name" className="block text-xs font-semibold text-[#F8FAFC]">
+                  Full Name
+                </label>
+                <div className="relative">
+                  <User size={16} className="absolute left-3.5 top-3 text-[#6b7b96]" />
+                  <input
+                    id="register-name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your full name"
+                    className="input-midnight w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="register-email" className="block text-xs font-semibold text-[#F8FAFC]">
+                  Email Address
+                </label>
+                <div className="relative">
+                  <Mail size={16} className="absolute left-3.5 top-3 text-[#6b7b96]" />
+                  <input
+                    id="register-email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="input-midnight w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="register-phone" className="block text-xs font-semibold text-[#F8FAFC]">
+                  Phone Number
+                </label>
+                <div className="relative">
+                  <Phone size={16} className="absolute left-3.5 top-3 text-[#6b7b96]" />
+                  <input
+                    id="register-phone"
+                    type="tel"
+                    required
+                    autoComplete="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+1 555 010 2030"
+                    className="input-midnight w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="register-password"
+                  className="block text-xs font-semibold text-[#F8FAFC]"
+                >
+                  Password
+                </label>
+                <div className="relative">
+                  <Lock size={16} className="absolute left-3.5 top-3 text-[#6b7b96]" />
+                  <input
+                    id="register-password"
+                    type="password"
+                    required
+                    autoComplete="new-password"
+                    minLength={8}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Minimum 8 characters"
+                    className="input-midnight w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="register-confirm-password"
+                  className="block text-xs font-semibold text-[#F8FAFC]"
+                >
+                  Confirm Password
+                </label>
+                <div className="relative">
+                  <Lock size={16} className="absolute left-3.5 top-3 text-[#6b7b96]" />
+                  <input
+                    id="register-confirm-password"
+                    type="password"
+                    required
+                    autoComplete="new-password"
+                    minLength={8}
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="Re-enter your password"
+                    className="input-midnight w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                id="btn-submit-register"
+                disabled={isLoading || isGoogleLoading}
+                className="btn-brand w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold cursor-pointer disabled:opacity-60"
+              >
+                {isLoading ? (
+                  <>
+                    <Loader2 size={16} className="animate-spin" />
+                    <span>Creating account...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Create Account</span>
+                    <ArrowRight size={15} />
+                  </>
+                )}
+              </button>
+            </form>
+
+            <p className="pt-4 border-t border-white/10 text-center text-xs text-[#AAB5C8]">
+              Already have an account?{" "}
+              <Link to="/login" className="font-semibold text-[#579BFF] hover:text-[#18C9B0] transition-colors">
+                Sign in
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </PublicLayout>

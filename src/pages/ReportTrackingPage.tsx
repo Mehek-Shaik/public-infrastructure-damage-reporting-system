@@ -40,7 +40,7 @@ export const ReportTrackingPage: React.FC = () => {
       actions={
         <Link
           to="/report-issue"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-brand text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0"
         >
           <PlusSquare size={15} />
           <span>Report Issue</span>
@@ -64,7 +64,7 @@ export const ReportTrackingPage: React.FC = () => {
             action={
               <Link
                 to="/report-issue"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg btn-brand text-xs font-semibold"
               >
                 <PlusSquare size={14} />
                 <span>Report an Issue</span>
@@ -80,16 +80,16 @@ export const ReportTrackingPage: React.FC = () => {
               return (
                 <article
                   key={issue.id}
-                  className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-5"
+                  className="surface-card surface-card-hover rounded-xl p-5 sm:p-6 space-y-5"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="space-y-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#AAB5C8]">
                         <span className="font-mono tabular-nums">{formatShortId(issue.id)}</span>
                         <span aria-hidden="true">·</span>
                         <span>Submitted {formatDate(issue.createdAt)}</span>
                       </div>
-                      <h2 className="font-display text-base font-semibold text-slate-900 truncate">
+                      <h2 className="font-display text-base font-semibold text-[#F8FAFC] truncate">
                         {getCategoryLabel(issue)} — {issue.address}
                       </h2>
                     </div>
@@ -98,7 +98,7 @@ export const ReportTrackingPage: React.FC = () => {
                       <StatusBadge status={issue.status} size="sm" />
                       <Link
                         to={`/issues/${issue.id}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-800 whitespace-nowrap"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#8DBDFF] hover:text-[#67E8D6] transition-colors whitespace-nowrap"
                       >
                         <span>Full Timeline</span>
                         <ArrowRight size={13} />
@@ -107,7 +107,7 @@ export const ReportTrackingPage: React.FC = () => {
                   </div>
 
                   {isRejected ? (
-                    <div className="flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800">
+                    <div className="flex items-center gap-2 rounded-lg border border-[#EF4444]/35 bg-[#EF4444]/12 px-4 py-3 text-xs text-[#FCA5A5]">
                       <XCircle size={15} className="shrink-0" />
                       <span>
                         This report was closed as rejected. Open the full timeline to review the
@@ -125,10 +125,10 @@ export const ReportTrackingPage: React.FC = () => {
                             <div
                               className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 border ${
                                 completed
-                                  ? "bg-emerald-600 border-emerald-600 text-white"
+                                  ? "bg-[#22C55E] border-[#22C55E] text-[#05091B]"
                                   : current
-                                  ? "bg-blue-700 border-blue-700 text-white"
-                                  : "bg-white border-slate-300 text-slate-400"
+                                  ? "bg-gradient-brand border-transparent text-white shadow-sm shadow-[#6655F5]/40"
+                                  : "bg-[#0B1326] border-white/15 text-[#AAB5C8]/60"
                               }`}
                             >
                               {completed ? <Check size={13} /> : idx + 1}
@@ -136,7 +136,7 @@ export const ReportTrackingPage: React.FC = () => {
                             <div className="min-w-0">
                               <p
                                 className={`text-xs font-medium ${
-                                  completed || current ? "text-slate-900" : "text-slate-400"
+                                  completed || current ? "text-[#F8FAFC]" : "text-[#AAB5C8]/60"
                                 }`}
                               >
                                 {STATUS_LABELS[step]}
@@ -149,8 +149,8 @@ export const ReportTrackingPage: React.FC = () => {
                   )}
 
                   {issue.status === "RESOLVED" && issue.resolutionDescription && (
-                    <div className="pt-3 border-t border-slate-100 text-xs text-slate-600">
-                      <span className="font-semibold text-slate-900">Resolution note: </span>
+                    <div className="pt-3 border-t border-white/10 text-xs text-[#AAB5C8]">
+                      <span className="font-semibold text-[#86EFAC]">Resolution note: </span>
                       <span>{issue.resolutionDescription}</span>
                     </div>
                   )}

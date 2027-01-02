@@ -97,7 +97,7 @@ export const PriorityModal: React.FC<PriorityModalProps> = ({
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
-          <div className="flex items-center gap-2 p-3 text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl">
+          <div className="flex items-center gap-2 p-3 text-xs text-[#FCA5A5] bg-[#EF4444]/12 border border-[#EF4444]/35 rounded-xl">
             <AlertCircle size={15} className="shrink-0" />
             <span>{error}</span>
           </div>
@@ -105,13 +105,13 @@ export const PriorityModal: React.FC<PriorityModalProps> = ({
 
         <div>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-slate-700 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-[#AAB5C8] uppercase tracking-wider">
               Current Priority:
             </span>
             <PriorityBadge priority={currentPriority} size="sm" />
           </div>
 
-          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
+          <label className="block text-xs font-semibold text-[#AAB5C8] uppercase tracking-wider mb-2">
             Select New Priority Level *
           </label>
 
@@ -121,8 +121,8 @@ export const PriorityModal: React.FC<PriorityModalProps> = ({
                 key={p.value}
                 className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                   priority === p.value
-                    ? "border-blue-500 bg-blue-50/60 shadow-xs ring-1 ring-blue-500"
-                    : "border-slate-200 hover:bg-slate-50"
+                    ? "border-[#6655F5] bg-[#6655F5]/15 ring-1 ring-[#6655F5]/50"
+                    : "border-white/10 bg-[#0B1326] hover:border-white/20 hover:bg-[#131f3a]"
                 }`}
               >
                 <input
@@ -131,14 +131,14 @@ export const PriorityModal: React.FC<PriorityModalProps> = ({
                   value={p.value}
                   checked={priority === p.value}
                   onChange={() => setPriority(p.value)}
-                  className="mt-0.5 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                  className="mt-0.5 accent-[#6655F5] cursor-pointer"
                 />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-900">{p.label}</span>
+                    <span className="text-xs font-bold text-[#F8FAFC]">{p.label}</span>
                     <PriorityBadge priority={p.value} size="sm" />
                   </div>
-                  <p className="text-[11px] text-slate-500 mt-0.5">{p.desc}</p>
+                  <p className="text-[11px] text-[#AAB5C8] mt-0.5">{p.desc}</p>
                 </div>
               </label>
             ))}
@@ -146,7 +146,7 @@ export const PriorityModal: React.FC<PriorityModalProps> = ({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-semibold text-[#AAB5C8] uppercase tracking-wider mb-1.5">
             Audit Reason for Priority Adjustment *
           </label>
           <textarea
@@ -155,23 +155,23 @@ export const PriorityModal: React.FC<PriorityModalProps> = ({
             onChange={(e) => setRemarks(e.target.value)}
             required
             placeholder="Explain why this priority is being escalated or de-escalated (e.g., Heavy rain forecasted, proximity to elementary school, structural crack widening)..."
-            className="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full text-xs input-midnight rounded-xl p-3"
           />
         </div>
 
-        <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+        <div className="flex items-center justify-end gap-2 pt-3 border-t border-white/10">
           <button
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold text-[#AAB5C8] hover:text-[#F8FAFC] hover:bg-white/10 rounded-xl transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={isSubmitting || priority === currentPriority}
-            className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl btn-brand cursor-pointer disabled:opacity-50"
           >
             {isSubmitting ? (
               <Loader2 size={14} className="animate-spin" />

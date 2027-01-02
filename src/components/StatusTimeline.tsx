@@ -11,7 +11,7 @@ interface StatusTimelineProps {
 export const StatusTimeline: React.FC<StatusTimelineProps> = ({ history }) => {
   if (!history || history.length === 0) {
     return (
-      <div className="p-4 text-center text-xs text-slate-500 bg-slate-50 rounded-lg border border-dashed border-slate-200">
+      <div className="p-4 text-center text-xs text-[#AAB5C8] bg-[#0B1326] rounded-lg border border-dashed border-white/15">
         No status updates recorded yet.
       </div>
     );
@@ -27,37 +27,37 @@ export const StatusTimeline: React.FC<StatusTimelineProps> = ({ history }) => {
           <li key={entry.id || idx} className="relative pb-6 last:pb-0">
             {!isLast && (
               <span
-                className="absolute top-7 left-3.5 -ml-px h-[calc(100%-1.5rem)] w-px bg-slate-200"
+                className="absolute top-7 left-3.5 -ml-px h-[calc(100%-1.5rem)] w-px bg-white/10"
                 aria-hidden="true"
               />
             )}
             <div className="relative flex items-start gap-3">
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 border border-slate-200 shrink-0">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0B1326] border border-white/15 shrink-0">
                 {entry.changedBy?.role === "ADMIN" ? (
-                  <ShieldCheck size={14} className="text-blue-700" />
+                  <ShieldCheck size={14} className="text-[#8DBDFF]" />
                 ) : entry.changedBy?.role === "AUTHORITY" ? (
-                  <UserCheck size={14} className="text-indigo-700" />
+                  <UserCheck size={14} className="text-[#67E8D6]" />
                 ) : (
-                  <Clock size={14} className="text-amber-700" />
+                  <Clock size={14} className="text-[#A59BFF]" />
                 )}
               </div>
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <StatusBadge status={entry.newStatus} size="sm" />
-                    <span className="text-xs font-medium text-slate-900">
+                    <span className="text-xs font-medium text-[#F8FAFC]">
                       {entry.changedBy?.name || "System"}
                     </span>
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-[#AAB5C8]">
                       · {entry.changedBy?.role || "USER"}
                     </span>
                   </div>
-                  <time className="text-xs text-slate-500 font-mono tabular-nums">
+                  <time className="text-xs text-[#AAB5C8] font-mono tabular-nums">
                     {formatDate(entry.createdAt, true)}
                   </time>
                 </div>
                 {noteText && (
-                  <p className="text-xs text-slate-600 leading-relaxed">{noteText}</p>
+                  <p className="text-xs text-[#AAB5C8] leading-relaxed">{noteText}</p>
                 )}
               </div>
             </div>

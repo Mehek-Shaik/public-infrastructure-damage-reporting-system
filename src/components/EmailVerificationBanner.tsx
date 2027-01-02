@@ -40,12 +40,12 @@ export const EmailVerificationBanner: React.FC = () => {
   };
 
   return (
-    <div className="bg-amber-50 border-b border-amber-200 px-4 py-2.5">
+    <div className="bg-[#F97316]/12 border-b border-[#F97316]/30 px-4 py-2.5">
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-2 text-amber-900">
-          <Mail size={15} className="text-amber-700 shrink-0" />
+        <div className="flex items-center gap-2 text-[#FED7AA]">
+          <Mail size={15} className="text-[#FB923C] shrink-0" />
           <span>
-            Please verify <strong>{user.email}</strong> to submit reports, post remarks, or upload
+            Please verify <strong className="text-[#F8FAFC]">{user.email}</strong> to submit reports, post remarks, or upload
             images.
           </span>
         </div>
@@ -54,7 +54,7 @@ export const EmailVerificationBanner: React.FC = () => {
             type="button"
             onClick={handleResend}
             disabled={sending}
-            className="px-2.5 py-1 rounded-md border border-amber-300 bg-white hover:bg-amber-100 text-amber-900 font-semibold cursor-pointer disabled:opacity-60"
+            className="px-2.5 py-1 rounded-md border border-[#F97316]/40 bg-[#101A30] hover:bg-[#162340] text-[#FED7AA] font-semibold cursor-pointer disabled:opacity-60 transition-colors"
           >
             {sending ? "Sending..." : "Resend link"}
           </button>
@@ -62,7 +62,7 @@ export const EmailVerificationBanner: React.FC = () => {
             type="button"
             onClick={handleCheck}
             disabled={checking}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-700 hover:bg-amber-800 text-white font-semibold cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#F97316] hover:bg-orange-500 text-white font-semibold cursor-pointer disabled:opacity-60 transition-colors"
           >
             <RefreshCw size={12} className={checking ? "animate-spin" : ""} />
             <span>I verified</span>
@@ -73,13 +73,13 @@ export const EmailVerificationBanner: React.FC = () => {
         <div className="max-w-7xl mx-auto mt-1.5 flex items-center gap-1.5 text-[11px]">
           {notice ? (
             <>
-              <CheckCircle2 size={13} className="text-emerald-700" />
-              <span className="text-emerald-800">{notice}</span>
+              <CheckCircle2 size={13} className="text-[#86EFAC]" />
+              <span className="text-[#86EFAC]">{notice}</span>
             </>
           ) : (
             <>
-              <AlertCircle size={13} className="text-rose-700" />
-              <span className="text-rose-800">{error}</span>
+              <AlertCircle size={13} className="text-[#FCA5A5]" />
+              <span className="text-[#FCA5A5]">{error}</span>
             </>
           )}
         </div>
